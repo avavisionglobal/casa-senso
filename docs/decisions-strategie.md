@@ -308,3 +308,54 @@ Format : date · décision · raison · remplace · statut · source.
 - **Raison** : Diego, « deux petits points en début de phrase après la ligne… un gros travail de responsive ».
 - **Statut** : en ligne sur https://casa-senso-apercu.vercel.app le 18.11.2026. Audit automatique (11 pages × 12 largeurs, 320 à 1920 px) sans défaut ; relecture visuelle à 360, 768, 1024 et 1920 px.
 - **Source** : Diego, conversation du 18.11.2026 ; `site/PROJECT.md`.
+
+## 2026-11-27 · Calendrier de l'Avent : nouvelles pistes après la maison de Noël
+- **Décision** : la maison de Noël en rendu réaliste (lot CASA-AVENT-MAISON3D-20261126, intégrée en local à `/avent`, aperçu Vercel protégé du 26.11) est remise en question. Six pistes sont proposées ; Contrast recommande d'en maquetter deux, la maison ouverte en coupe et la fenêtre de l'Avent, avec la maison sur la table, la plus proche de Rituals, en réserve.
+- **Raison** : Laetitia n'a pas été emballée. Elle veut plus réel, plus concret, la maison plus proche ou un autre environnement, à la manière de Rituals (retour transmis par Diego le 27.11).
+- **Remplace** : rien pour l'instant ; la maison de Noël reste en local tant qu'aucune piste n'est choisie.
+- **Statut** : pistes présentées à Diego (https://claude.ai/artifact/NJzw8LhyF5LJKSS835dzGE) ; choix en attente. Aucune génération lancée.
+- **Source** : Diego, conversation du 27.11.2026 ; `outputs/batches/CASA-AVENT-PISTES-20261127/fiche-lot.md`.
+- **27.11.2026, suite** : à la demande de Diego, les pistes 1, 2 et 3 sont maquettées (non final), une image GPT Image 2.5 par piste et une page cliquable : https://claude.ai/artifact/3Wf7G73wPPf6SioTzAZYog (`outputs/batches/CASA-AVENT-MAQUETTES-20261127/`). Choix en attente.
+- **27.11.2026, choix de Diego : piste 3 « La maison sur la table » retenue.** Quatre ambiances proposées (A table du soir, B buffet de Laetitia, C terracotta et noir, D matin de neige) : https://claude.ai/artifact/9aJKRThCPfMjEAPR2yLKqP (`outputs/batches/CASA-AVENT-TABLE-AMBIANCES-20261127/`). Choix de l'ambiance en attente.
+- **27.11.2026, ambiances v2** : Diego juge les ambiances GPT Image 2.5 « trop peu travaillées » ; refaites avec Higgsfield (Nano Banana Pro et GPT Image 2.6 high, 8 images, 16 crédits) avec les vraies tables de Laetitia en référence : https://claude.ai/artifact/EepnYhRWMqEnYyeTnN5jTr (`outputs/batches/CASA-AVENT-TABLE-HF-20261127/`). Choix en attente.
+- **27.11.2026, choix de Diego : A1 « La table du soir »** (GPT Image 2.6). Page aboutie avec 24 cases, cadrages ordinateur (élargi en 16:9) et téléphone : https://claude.ai/artifact/BrVh5nvn9kkuq1RrK6fPSq. Reste : intégration à la page /avent du site, textes de Laetitia, photos des jours 8 à 24.
+
+- **27.11.2026** · Calendrier de l'Avent, piste « maison sur la table » : la façade passe à 24 vraies fenêtres (4 lucarnes, 3 étages de 5, 4 au rez, la porte), avec deux rendus Higgsfield fermé / ouvert et la mécanique d'ouverture de la maison de Noël (volets 3D sur intérieurs éclairés, arrivée animée). · Raison : Diego, « dans Rituals il y a 20 fenêtres », A1 n'en avait que 11 et complétait avec des volets isolés ; « comme on avait fait avec la maison, avec une interaction ». · Remplace : la page A1 à 11 ouvertures (lot CASA-AVENT-TABLE-HF-20261127). · Statut : maquette livrée, à valider par Diego puis Laetitia. · Source : lot outputs/batches/CASA-AVENT-TABLE24-20261127.
+
+## 2026-11-27 · Calendrier de l'Avent : le Père Noël toque à la maison de Noël
+- **Décision** : dans la maison de Noël existante (page `/avent`, pas la maison sur la table), le Père Noël remonte l'allée et toque à la porte ; au 3e coup, le code ouvre la fenêtre du jour, puis sa fenêtre de lecture quand il est entré. Vidéo Higgsfield de 8 s en plan fixe (Veo 3.1 Lite, job d0044b93), qui commence et finit sur l'image fixe ; numéros, volets et lumière restent en code. Intégré en local enchaîné après la maquette (A + B).
+- **Raison** : demande de Diego du 27.11 (« que le Père Noël arrive devant la porte et que, lorsqu'il toque, une fenêtre s'ouvre », en 3D, dans la version existante). Une vidéo seule ne peut pas savoir quel jour ouvrir : elle ne joue que l'arrivée, le code ouvre la bonne fenêtre.
+- **Remplace** : rien ; s'ajoute à l'arrivée maquette → maison du 26.11.
+- **Statut** : aperçu privé A / B / A + B avec barre Démo : https://claude.ai/artifact/UpSNxmaXcAwV9iWjk6nrxL ; non déployé, non commité ; 52 crédits au devis (3 vidéos). Choix de Diego en attente.
+- **Source** : Diego, conversation du 27.11.2026 ; `outputs/batches/CASA-AVENT-PERENOEL-20261127/FICHE-DE-LOT.md`.
+- **27.11.2026, soir · v2 HD** · Décision : images de la maison et de la maquette passées en HD (upscale Higgsfield, jusqu'à 3200 px), causes de flou retirées dans le code (relief 3D à la souris, `will-change` permanent, voile bas, halos, flocons flous) ; vidéo refaite : le Père Noël traverse lentement une neige fraîche, ses traces se forment sous ses bottes, il toque (la fenêtre du jour s'ouvre), entre, et une image HD avec ses traces prend le relais. · Raison : Diego, « un peu brumeux, faut vraiment une qualité HD », « qu'il marche doucement », traces qui apparaissaient d'un coup. · Remplace : la vidéo Veo 3.1 Lite de 8 s (d0044b93) et les images v1. · Statut : intégré en local, non déployé ; aperçu mis à jour (même adresse) ; 69,5 crédits au devis. · Source : lot outputs/batches/CASA-AVENT-PERENOEL-20261127 (FICHE-DE-LOT, section v2).
+
+## 2026-11-30 · Annonce du calendrier de l'Avent : cinq variantes à tester
+- **Décision** : visuel 4:5 d'annonce « Une fenêtre. Chaque matin. », d'après une référence de Diego, en cinq variantes dans le Figma « Principale » (page 04) : A0/A maison à tiroirs olive (différente du site ; A0 typo de la référence, A typo du site), B le calendrier du site, C1 la même maison fenêtres ouvertes, C2 la même maison sur un buffet clair. Logo et textes en calques ; typo du site (Lora + League Spartan, terracotta #9A5636).
+- **Raison** : Diego, « fais plusieurs variantes pour qu'on puisse tester », « utilise la même typographie que son site ».
+- **Statut** : livré dans Figma, choix en attente. 4 générations GPT Image 2.5, coût inconnu.
+- **Source** : Diego, conversation du 30.11.2026 ; `outputs/batches/CASA-AVENT-ANNONCE-20261130/`.
+- **30.11.2026, suite** : Diego juge C2 « très bien » et demande deux variantes au décor plus proche de l'image du site → C3 (la maison sur la table du soir du site) et C4 (sur le buffet en noyer du site), GPT Image 2.5 en retouche avec le rendu du site comme modèle de décor, textes en thème nuit de la page /avent (crème, laiton). Figma page 04, cadres 148:78 et 148:97. Choix en attente.
+- **30.11.2026, suite** : à la demande de Diego, variante D = la maison du site dans le cadre de A (fond crème, bougie, vase de baies, pomme de pin, typo du site), médailles 1–24 en laiton dans l'ordre du site, 24 sur la porte. GPT Image 2.5 (2 essais). Figma page 04, cadre 150:76. Choix en attente.
+- **30.11.2026, suite** : D sans numéros ; décor de A0, A et D refait pour faire « vraiment Noël » (neige, sapins enneigés, cadeaux, lanterne, bougies), à la demande de Diego. GPT Image 2.5, 6 générations. Lot total : 14 générations, coût inconnu. Choix en attente.
+- **30.11.2026, suite** : Diego retient pour la suite « Version A » (maison à tiroirs) et « Version B » (maison du site, cadre A) ; titre passé en Lora Bold 140 px, « fenêtre » en Bold Italic terracotta, à sa demande (« plus de caractère »). Composition seule, aucune génération.
+
+## 2026-11-30 · Calendrier de l'Avent : nouvelle maison dans le style choisi par Laetitia
+- **Décision** : la maison du calendrier (site `/avent` et post d'annonce) passe au style de la référence envoyée par Laetitia (manoir crème, toit d'ardoise enneigé, 3 lucarnes dont une à l'étoile, grille de 6 × 4 cases à guirlandes, porte verte cintrée). Deux variantes : V1 portes kraft (comme la référence), V2 volets verts (garde « un volet par jour »). La table du soir du site et le cadre de la Version B du post sont conservés.
+- **Raison** : Laetitia, mail du 30.11.2026 (« J'adore l'idée de la maison au centre de la table […] est-ce possible d'avoir un style différent de maison ? », « Tout le reste je suis fan ») ; Diego, conversation du 30.11.
+- **Remplace** : à l'intégration seulement, la maison de maître à 24 fenêtres (lot CASA-AVENT-TABLE24-20261127).
+- **Statut** : V1 / V2 jugées pas assez proches par Diego ; version 2 validée : site = R2 (sa maison sur la table), post = R1 avec chiffres 1 à 24. Site intégré en local (rendus Higgsfield 4K, 13 crédits ; 24 portes kraft numérotées dans l'ordre ; « volet » → « porte »), vérifié en navigateur, non commité ni déployé. Post composé dans Figma page 04, cadre 160:76 « Version E ». Aperçus Vercel mis à jour le 30.11 (prévisualisation protégée du projet casa-senso + copie publique https://casa-senso-avent-choix.vercel.app/avent?jour=6) ; production www.casa-senso.ch non touchée. 9 générations GPT Image 2.5, coût inconnu.
+- **Source** : `outputs/batches/CASA-AVENT-MAISON-LAETITIA-20261130/`.
+
+## 2026-11-30 · Page /avent : la vraie page publique
+- **Décision** : la page /avent devient la page publique du calendrier : tête avec l'état du jour, la maison entière dans le premier écran, puis « Le carnet des fenêtres » (fenêtres passées avec leurs photos au format d'origine et les mots de Laetitia, portes à venir en tuiles kraft). Grille sombre des 24 jours et « Comment ça marche » retirées. Photos des portes ouvertes éclaircies et recadrées. Textes des jours = légendes Instagram du 28.11 nettoyées (sans hashtags ni emojis).
+- **Raison** : Diego, 30.11 : « créer la vraie page que les gens vont voir », photos « trop sombres », « un peu mal mises », page « un peu trop IA, un peu trop template ».
+- **Remplace** : la mise en page du 28.11 (bloc nuit, frise, « Comment ça marche »).
+- **Statut** : construit en local, revu à 1440 et 390 px, build OK ; non commité, non déployé. Textes des jours à valider par Laetitia.
+- **Source** : `site/PROJECT.md` (section du 30.11) ; captures `outputs/batches/CASA-AVENT-MAISON-LAETITIA-20261130/qa/`.
+
+## 2026-11-30 · Maison de l'Avent en ligne sur www.casa-senso.ch
+- **Décision** : mise en production de la page /avent simplifiée (maison du modèle de Laetitia, « Mon calendrier de l'Avent »), de la fenêtre surgissante avec la nouvelle maison et d'une section de saison sur l'accueil.
+- **Raison** : Diego, 30.11 (« mets en ligne sur www.casa-senso.ch », « une section dédiée sur la page d'accueil ») ; post d'annonce prévu avec le lien casa-senso.ch/avent.
+- **Statut** : en ligne le 30.11.2026, vérifié. Fusionné avec la version en ligne du 22.11 ; branche locale `mise-en-ligne-avent-20261130`, non poussée. Textes proposés par Contrast, à valider par Laetitia.
+- **Source** : `site/PROJECT.md` (30.11.2026).

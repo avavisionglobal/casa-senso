@@ -1,0 +1,346 @@
+---
+// Calendrier de l'Avent 2026 (26.11.2026) : option A « La maison aux volets », choisie par Laetitia le 19.11.2026,
+// reconstruite dans la charte du site (en-tête, titre Lora avec un mot en italique, filet, bande olive, pied de page).
+// 26.11.2026 : la maison dessinée est remplacée par la maison de Noël en rendu réaliste (Higgsfield, GPT Image 2.6) :
+// la maquette d'architecte zoome vers la maison ; images dans public/avent/maison, lot outputs/batches/CASA-AVENT-MAISON3D-20261126.
+// 27.11.2026 : après la maquette, le Père Noël remonte l'allée et toque ; la fenêtre du jour s'ouvre (vidéo Higgsfield en plan fixe,
+// public/avent/maison/pere-noel-*.mp4|webm ; lot outputs/batches/CASA-AVENT-PERENOEL-20261127).
+// 27.11.2026 (v2) : images en HD (upscale Higgsfield), allée de neige fraîche avant son passage, traces de pas laissées par la vidéo.
+// Photos du shooting (jours 1 à 7) dans public/avent/jours.
+// Logique et contenu des jours : public/avent/avent.js. Maquette d'origine : proofs/avent-2026/a-maison.html.
+import Base from '../layouts/Base.astro';
+import BandeOlive from '../components/BandeOlive.astro';
+---
+<Base
+  title="La Maison de l’Avent · calendrier de l’Avent 2026 | Casa Senso"
+  description="La Maison de l’Avent de Casa Senso : du 1er au 24 décembre, une fenêtre s’ouvre chaque matin sur une table, un sapin ou un buffet de fête imaginé par Casa Senso à Neuchâtel."
+>
+  <div class="avent">
+    <header class="tete conteneur">
+      <div data-stagger="110">
+        <p class="mention">Le calendrier de l’Avent de Casa Senso · 2026</p>
+        <h1 class="titre-serif">La Maison de l’<em>Avent</em></h1>
+        <p class="tete-sous">Vingt-quatre fenêtres sur les fêtes</p>
+      </div>
+      <hr class="filet" />
+      <div class="tete-bas" data-anim="up">
+        <p class="tete-texte">Chaque matin, du 1<sup>er</sup> au 24 décembre, Laetitia ouvre une fenêtre sur une table, un sapin ou un buffet de fête, à retrouver aussi sur Instagram. Ici, la maison garde la lumière allumée aux fenêtres déjà ouvertes.</p>
+      </div>
+    </header>
+
+    <section class="bloc-maison conteneur" aria-label="Les 24 fenêtres du calendrier">
+      <div class="nuit" id="nuit">
+        <div class="scene" id="scene">
+          <div class="scene__inner" id="scene-inner">
+            <div class="stage">
+              <div class="monde" id="calque-maison">
+                <img class="monde__img" src="/avent/maison/maison-large-2400.jpg" srcset="/avent/maison/maison-large-1600.jpg 1600w, /avent/maison/maison-large-2400.jpg 2400w, /avent/maison/maison-large-3200.jpg 3200w" sizes="(max-width: 760px) 230vw, (max-width: 999px) 145vw, min(100vw, 1320px)" alt="La Maison de l’Avent : une maison de maître enneigée, décorée pour Noël, aux volets fermés, dans un jardin d’hiver" width="3200" height="1786" decoding="async" fetchpriority="high" />
+                <img class="monde__img monde__img--traces" id="img-traces" data-srcset="/avent/maison/maison-traces-1600.jpg 1600w, /avent/maison/maison-traces-2400.jpg 2400w, /avent/maison/maison-traces-3200.jpg 3200w" sizes="(max-width: 760px) 230vw, (max-width: 999px) 145vw, min(100vw, 1320px)" alt="" aria-hidden="true" width="3200" height="1786" decoding="async" />
+                <video class="pere-noel" id="pere-noel" muted playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
+                <div class="cadre">
+                  <div class="decor" id="decor" aria-hidden="true"></div>
+                  <div class="fenetres" id="fenetres" role="list" aria-label="Les 24 jours du calendrier"></div>
+                </div>
+              </div>
+              <div class="calque--maquette" id="calque-maquette" aria-hidden="true">
+                <img src="/avent/maison/maquette-large-2400.jpg" srcset="/avent/maison/maquette-large-1600.jpg 1600w, /avent/maison/maquette-large-2400.jpg 2400w, /avent/maison/maquette-large-3200.jpg 3200w" sizes="(max-width: 760px) 230vw, (max-width: 999px) 145vw, min(100vw, 1320px)" alt="" width="3200" height="1786" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <canvas id="neige" aria-hidden="true"></canvas>
+        <div class="legende">
+          <span><i class="l1"></i>Volets fermés : à venir</span>
+          <span><i class="l2"></i>Fenêtre qui brille : <b data-nouveaux></b></span>
+          <span><i class="l3"></i>Volets ouverts : déjà vue</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="jour conteneur" id="jour" aria-labelledby="jour-titre">
+      <figure class="jour__img">
+        <img id="jour-img" src="/avent/maison/maison-ferme.jpg" alt="" />
+        <span class="jour__voile" aria-hidden="true"><i class="g"></i><i class="d"></i></span>
+      </figure>
+      <div class="jour__texte">
+        <p class="mention" id="jour-quand"></p>
+        <h2 id="jour-titre" class="titre-serif"></h2>
+        <p id="jour-desc"></p>
+        <div class="jour__serie" id="jour-serie" hidden>
+          <p class="jour__serie-titre" id="jour-serie-titre"></p>
+          <div class="jour__vignettes" id="jour-vignettes"></div>
+        </div>
+        <a class="btn-outline" id="jour-btn" href="#">
+          <svg class="btn-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25" stroke-width="1.5"></circle><path d="M8.5 14h10.5M14.5 9.5 19 14l-4.5 4.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span id="jour-btn-txt"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="comment conteneur" aria-labelledby="comment-titre">
+      <h2 id="comment-titre" class="titre-serif" data-anim="up">Comment ça <em>marche</em></h2>
+      <ol class="etapes" data-stagger="130">
+        <li><span class="etape-n">01</span><h3 class="titre-serif">Chaque matin, une fenêtre</h3><p>Du 1<sup>er</sup> au 24 décembre, Laetitia dévoile sur Instagram une table, un sapin ou un buffet de fête.</p></li>
+        <li><span class="etape-n">02</span><h3 class="titre-serif">La lumière vous attend</h3><p>Le lien de son profil mène ici. Les volets laissent filtrer la lumière tant que vous n’avez pas regardé.</p></li>
+        <li><span class="etape-n">03</span><h3 class="titre-serif">Rien ne se perd</h3><p>Les fenêtres déjà ouvertes le restent jusqu’à Noël : vous pouvez revoir chaque série de photos quand vous voulez.</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <BandeOlive
+    phrase="Une ambiance vous donne <em>envie</em> ? Parlons de votre intérieur pour les fêtes."
+    lien={{ href: 'https://www.instagram.com/casa_senso.ch/', label: 'Suivre @casa_senso.ch' }}
+  />
+
+  <script is:inline src="/avent/avent.js" defer></script>
+</Base>
+
+<style is:global>
+  /* ---------- Calendrier de l'Avent : couleurs de la maison (dessin), le reste suit la charte du site ---------- */
+  .avent { --laiton: #C9A45C; --facade: #ECE3D2; --facade-ombre: #D9CDB7; --pierre: #CFC2AA; --pierre-2: #B9AA8F;
+           --volet: #4A5440; --volet-2: #3B4433; --lumiere: #F4C97A; --lumiere-2: #E9A54B; --neige: #FBF8F2; }
+
+  /* en-tête de page (même système que les pages intérieures) */
+  .avent .tete { padding-top: 76px; padding-bottom: 56px; }
+  .avent .tete .mention { margin-bottom: 14px; }
+  .avent .tete-sous { margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--muted); }
+  .avent .tete h1 { font-size: 56px; line-height: 1.1; }
+  .avent .tete .filet { margin: 36px 0 0; border: 0; border-top: 1px solid var(--ink); opacity: .85; }
+  .avent .tete-bas { margin-top: 32px; max-width: 62ch; }
+  .avent .tete-texte { font-size: 18px; line-height: 1.7; }
+  .avent .etat { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 300px; }
+  .avent .compte { font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .avent .jauge { position: relative; width: 300px; max-width: 100%; height: 9px; }
+  .avent .jauge::before, .avent .jauge::after { content: ""; position: absolute; left: 0; top: 4px; height: 1px; }
+  .avent .jauge::before { right: 0; background: var(--line); }
+  .avent .jauge::after { width: calc(var(--p, 0) * 100%); background: var(--accent); transition: width .8s var(--ease); }
+  .avent .jauge span { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(30, 26, 23, .28) 0 1px, transparent 1px calc(100% / 24)); -webkit-mask: linear-gradient(transparent 0 2px, #000 2px 7px, transparent 7px); mask: linear-gradient(transparent 0 2px, #000 2px 7px, transparent 7px); }
+
+  /* ---------- la maison de Noël (rendu réaliste), posée dans un bloc de nuit ---------- */
+  .avent { --nuit: #13203E; }
+  .avent .nuit { position: relative; overflow: hidden; border-radius: calc(var(--radius) + 8px); padding: 0 0 30px;
+    background: linear-gradient(#0d172e, #0b1326); }
+  .avent #neige { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+  /* la scène panoramique (16:9) couvre le bloc : en entier sur ordinateur, recadrée sur la maison sur mobile */
+  .avent .scene { position: relative; z-index: 1; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - 100px); min-height: 420px;
+    overflow: hidden; container-type: size; background: #13203E; }
+  /* 27.11.2026 (netteté) : plus de relief 3D ni de will-change permanent : ces calques étaient rastérisés en basse définition puis agrandis (image floue) */
+  .avent .scene__inner { position: absolute; inset: 0; }
+  .avent .stage { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh * 16 / 9); aspect-ratio: 2752 / 1536; transform: translate(-50%, -50%); }
+  .avent .monde, .avent .calque--maquette { position: absolute; inset: 0; transform-origin: 0 0; }
+  .avent .monde__img, .avent .calque--maquette img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .avent .calque--maquette { opacity: 0; pointer-events: none; }
+  .avent.intro .calque--maquette { opacity: 1; }
+  /* le Père Noël (27.11.2026) : vidéo plan fixe posée sur l'allée et la porte, x 820, y 909, 1115 × 627 sur 2752 × 1536.
+     Sa première image est l'image fixe (neige fraîche) ; à la fin, l'image « avec traces » prend le relais. Bords fondus. */
+  .avent .pere-noel { position: absolute; left: 29.797%; top: 59.180%; width: 40.516%; height: 40.820%; z-index: 1; display: block;
+    object-fit: fill; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: transparent;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 12%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 12%);
+    mask-composite: intersect; }
+  .avent .pere-noel.joue { opacity: 1; }
+  /* après son passage : l'image « avec les traces de pas » (dernière image de la vidéo, en HD) remplace l'allée fraîche */
+  .avent .monde__img--traces { opacity: 0; }
+  .avent .monde__img--traces.visible { opacity: 1; }
+  /* pendant qu'il toque, le numéro et l'étiquette de la porte s'effacent pour ne pas le couvrir */
+  .avent.pn-joue .fen--porte .fen__num, .avent.pn-joue .fen--porte::before { opacity: 0; transition: opacity .4s; }
+  /* la maison d'origine (4:5) dans l'image élargie : x 814, y 51, 1125 × 1407 sur 2752 × 1536 */
+  .avent .cadre { position: absolute; left: 29.578%; top: 3.320%; width: 40.894%; height: 91.589%; }
+  /* bas du bloc : la neige du jardin se fond dans la nuit, sous la légende */
+  /* 27.11.2026 : le voile sombre du bas de la scène est retiré (il ternissait l'allée et le Père Noël) */
+  .avent .decor { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 1.2s; }
+  .avent .fenetres { position: absolute; inset: 0; z-index: 5; opacity: 0; transition: opacity .8s; }
+  .avent.pret .decor, .avent.pret .fenetres { opacity: 1; }
+
+  /* guirlandes, lanternes, fumée */
+  .avent .point { position: absolute; width: .75%; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen; opacity: .2;
+    background: radial-gradient(circle, rgba(255, 242, 205, 1) 0, rgba(255, 200, 120, .6) 40%, transparent 70%);
+    animation: av-scintille var(--d) ease-in-out var(--r) infinite; }
+  @keyframes av-scintille { 0%, 100% { opacity: .15; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.3); } }
+  /* halos des lanternes : plus petits et plus légers (27.11.2026, ils voilaient la façade) */
+  .avent .flamme { position: absolute; width: 3%; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen;
+    background: radial-gradient(circle, rgba(255, 210, 140, .5), transparent 60%); animation: av-vacille 2.3s infinite; }
+  @keyframes av-vacille { 0%, 100% { opacity: .35; } 20% { opacity: .6; } 45% { opacity: .4; } 60% { opacity: .7; } 80% { opacity: .45; } }
+  .avent .fumee { position: absolute; left: 80.5%; top: 2.5%; width: 5%; aspect-ratio: 1; border-radius: 50%; opacity: 0; filter: blur(3px);
+    background: radial-gradient(circle, rgba(220, 225, 240, .35), transparent 70%); animation: av-fumee 6s linear infinite; }
+  @keyframes av-fumee { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: .7; } 100% { transform: translate(-50%, -130%) scale(2); opacity: 0; } }
+
+  /* une fenêtre : la case montre le morceau de l'image « volets ouverts » */
+  .avent .fen { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .avent .fen__ouvert { position: absolute; inset: 0; overflow: hidden; border-radius: 2px; clip-path: inset(0 50% 0 50%);
+    transition: clip-path 1.15s cubic-bezier(.6, 0, .2, 1), filter 1.8s ease; filter: brightness(1.7) saturate(1.2); }
+  .avent .fen__ouvert img { position: absolute; display: block; max-width: none; }
+  .avent .fen.ouverte .fen__ouvert { clip-path: inset(0 0 0 0); filter: none; }
+  .avent .fen__lueur { position: absolute; inset: -6%; border-radius: 6px; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+    background: radial-gradient(ellipse at 50% 55%, rgba(255, 222, 160, .85), rgba(255, 180, 90, .35) 55%, transparent 75%); transition: opacity .5s; }
+  .avent .fen__num { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 2; pointer-events: none;
+    font: 500 clamp(9px, 1.5vw, 15px)/1 var(--serif); color: #FFF7E8; background: rgba(40, 28, 18, .6);
+    padding: .3em .55em .25em; border-radius: 999px; backdrop-filter: blur(2px); transition: opacity .5s, background-color .4s; }
+  .avent .fen.ouverte .fen__num { opacity: 0; }
+  .avent .fen.ferme .fen__num { color: rgba(255, 247, 232, .72); }
+  .avent .fen:not(.ouverte):hover .fen__lueur, .avent .fen:not(.ouverte):focus-visible .fen__lueur { opacity: .55; }
+  .avent .fen:focus-visible { outline: 2px solid #FFE3AA; outline-offset: 3px; }
+  /* une fenêtre disponible et pas encore vue : elle appelle */
+  .avent .fen.nouveau:not(.ouverte) .fen__lueur { opacity: .7; animation: av-appel 2s ease-in-out infinite; }
+  .avent .fen.nouveau:not(.ouverte) .fen__num { background: var(--accent); color: #fff; }
+  @keyframes av-appel { 50% { opacity: .25; } }
+  .avent .fen.est-aujourdhui:not(.ouverte)::before { content: "Aujourd’hui"; position: absolute; left: 50%; top: -6px; transform: translate(-50%, -100%); z-index: 6; white-space: nowrap;
+    font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); background: var(--paper); padding: 4px 10px 3px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+  .avent .fen.secoue { animation: av-secoue .45s; }
+  @keyframes av-secoue { 20%, 60% { translate: -3px 0; } 40%, 80% { translate: 3px 0; } }
+  .avent .fen.ouverte:hover .fen__ouvert { filter: brightness(1.12); }
+  /* la porte (24) : déjà entrouverte sur l'image, elle s'illumine */
+  .avent .fen--porte .fen__ouvert { display: none; }
+  .avent .fen--porte.ouverte .fen__lueur { opacity: .9; animation: none; }
+  .avent .fen--porte .fen__num { bottom: 12%; }
+
+  .avent .legende { position: relative; z-index: 4; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 34px; padding: 22px 16px 0; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(243, 237, 227, .78); }
+  .avent .legende span { display: inline-block; text-align: center; }
+  .avent .legende i { display: inline-block; vertical-align: -3px; margin-right: 10px; }
+  .avent .legende b { font-weight: 500; color: #F3EDE3; }
+  .avent .legende i { width: 12px; height: 16px; border: 1px solid rgba(243, 237, 227, .6); }
+  .avent .legende .l1 { background: repeating-linear-gradient(180deg, var(--volet) 0 4px, var(--volet-2) 4px 5px); }
+  .avent .legende .l2 { background: radial-gradient(var(--lumiere), var(--lumiere-2)); box-shadow: 0 0 10px var(--lumiere); }
+  .avent .legende .l3 { background: url(/avent/jours/j01-1-t.jpg) center / cover; }
+
+  /* ---------- la fenêtre du jour ---------- */
+  .avent .jour { padding-top: 120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .avent .jour__img { margin: 0; position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--card); perspective: 1400px; }
+  .avent .jour__img img { width: 100%; height: 100%; object-fit: cover; }
+  .avent .jour__voile i { position: absolute; top: 0; bottom: 0; width: 50%; transition: transform 1.3s cubic-bezier(.6, 0, .25, 1), opacity .4s 1s;
+    background: repeating-linear-gradient(180deg, var(--volet) 0 18px, var(--volet-2) 18px 20px); }
+  .avent .jour__voile i.g { left: 0; transform-origin: left center; } .avent .jour__voile i.d { right: 0; transform-origin: right center; }
+  .avent .jour__voile i::after { content: "♥"; position: absolute; left: 50%; top: 14%; transform: translateX(-50%); font-size: 30px; color: var(--lumiere); text-shadow: 0 0 14px var(--lumiere); }
+  .avent .jour__voile i.g::before { content: ""; position: absolute; right: -1px; top: 0; bottom: 0; width: 2px; background: linear-gradient(transparent, rgba(244, 201, 122, .9), transparent); box-shadow: 0 0 18px 4px rgba(244, 201, 122, .45); }
+  .avent .jour.ouvert .jour__voile i.g { transform: rotateY(-100deg); opacity: 0; }
+  .avent .jour.ouvert .jour__voile i.d { transform: rotateY(100deg); opacity: 0; }
+  .avent .jour.avant .jour__img { background: none; }
+  .avent .jour.avant .jour__img img { object-fit: contain; }
+  .avent .jour.avant .jour__voile { display: none; }
+  .avent .jour__texte .mention { margin-bottom: 18px; }
+  .avent .jour__texte h2 { font-size: 48px; line-height: 1.1; margin-bottom: 20px; }
+  .avent .jour__texte > p:not(.mention) { font-size: 18px; line-height: 1.7; max-width: 46ch; }
+  .avent .jour__texte .btn-outline { margin-top: 34px; }
+  .avent .jour__serie { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .avent .jour__serie-titre { font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .avent .jour__vignettes { display: grid; grid-template-columns: repeat(6, minmax(0, 92px)); gap: 10px; }
+  .avent .jour__vignettes button { aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 8px; background: var(--card) center / cover no-repeat; cursor: pointer; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .avent .jour__vignettes button:hover, .avent .jour__vignettes button:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 20px -10px rgba(30, 26, 23, .5); }
+
+  /* ---------- comment ça marche ---------- */
+  .avent .comment { padding-top: 140px; padding-bottom: 120px; }
+  .avent .comment > h2 { font-size: 48px; line-height: 1.1; }
+  .avent .etapes { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .avent .etapes li { padding-top: 24px; border-top: 1px solid var(--ink); }
+  .avent .etape-n { display: block; font-size: 13px; font-weight: 500; letter-spacing: .28em; color: var(--accent); margin-bottom: 16px; }
+  .avent .etapes h3 { font-size: 26px; line-height: 1.2; margin-bottom: 10px; }
+  .avent .etapes p { color: var(--muted); }
+
+  /* ---------- fenêtre de lecture ---------- */
+  html.av-lock { overflow: hidden; }
+  .av-modal { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 24px; }
+  .av-modal[hidden] { display: none; }
+  .av-modal__voile { position: absolute; inset: 0; background: rgba(30, 26, 23, .62); backdrop-filter: blur(6px); opacity: 0; transition: opacity .35s var(--ease); }
+  .av-modal__carte { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: min(1080px, 100%); max-height: calc(100dvh - 48px);
+    background: var(--paper); color: var(--ink); border-radius: calc(var(--radius) + 8px); overflow: hidden;
+    opacity: 0; transform: translateY(24px) scale(.98); transition: opacity .4s var(--ease), transform .5s var(--ease); box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
+  .av-modal.is-open .av-modal__voile { opacity: 1; }
+  .av-modal.is-open .av-modal__carte { opacity: 1; transform: none; }
+  .av-modal__img { position: relative; overflow: hidden; margin: 0; background: var(--card); aspect-ratio: 4 / 5; perspective: 1200px; }
+  .av-modal__img img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s var(--ease); }
+  .av-modal__img img.change { opacity: .35; }
+  @media (min-width: 761px) {
+    .av-modal__img { aspect-ratio: auto; }
+    .av-modal__img::before { content: ""; display: block; padding-top: 125%; }
+    .av-modal__img img { position: absolute; inset: 0; }
+  }
+  .av-modal__deco { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .av-modal__deco i { position: absolute; top: 0; bottom: 0; width: 50%; opacity: 0; background: repeating-linear-gradient(180deg, var(--volet, #4A5440) 0 14px, var(--volet-2, #3B4433) 14px 16px); }
+  .av-modal__deco i.g { left: 0; transform-origin: left center; } .av-modal__deco i.d { right: 0; transform-origin: right center; }
+  .av-modal__deco i::after { content: "♥"; position: absolute; left: 50%; top: 16%; transform: translateX(-50%); font-size: 26px; color: #F4C97A; text-shadow: 0 0 12px #F4C97A; }
+  .av-modal[data-premiere] .av-modal__deco i { animation: av-volet-g 1.1s .25s cubic-bezier(.5, 0, .3, 1) both; }
+  .av-modal[data-premiere] .av-modal__deco i.d { animation-name: av-volet-d; }
+  @keyframes av-volet-g { 0% { opacity: 1; transform: rotateY(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: rotateY(-110deg); } }
+  @keyframes av-volet-d { 0% { opacity: 1; transform: rotateY(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: rotateY(110deg); } }
+  .av-modal[data-serie] .av-modal__img { cursor: pointer; }
+  .av-modal__texte { display: flex; flex-direction: column; gap: 16px; padding: 48px 44px 30px; overflow: auto; }
+  .av-modal__jour { font-weight: 500; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+  .av-modal__titre { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -.01em; }
+  .av-modal__desc { font-size: 17px; line-height: 1.65; }
+  .av-modal__defile { display: none; align-items: center; gap: 14px; margin-top: 4px; }
+  .av-modal[data-serie] .av-modal__defile { display: flex; }
+  .av-modal__compteur { min-width: 112px; text-align: center; font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .av-ph { position: relative; width: 36px; height: 36px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; padding: 0; cursor: pointer; transition: background-color .25s, border-color .25s; }
+  .av-ph::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; }
+  .av-ph--prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+  .av-ph--next::before { transform: translate(-70%, -50%) rotate(45deg); }
+  .av-ph:not(:disabled):hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .av-ph:disabled { opacity: .3; cursor: default; }
+  .av-modal__serie { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .av-modal__serie:empty { display: none; }
+  .av-modal__serie button { aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 6px; background: var(--card) center / cover no-repeat; cursor: pointer; opacity: .55; transition: opacity .2s, box-shadow .2s; }
+  .av-modal__serie button:hover { opacity: 1; }
+  .av-modal__serie button[aria-current] { opacity: 1; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink); }
+  .av-modal__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .av-btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--accent); font-family: var(--sans); font-weight: 500; font-size: 15px; letter-spacing: .02em; white-space: nowrap; cursor: pointer; transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+  .av-btn--plein { background: var(--accent); color: #fff; }
+  .av-btn--plein:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .av-btn--ligne { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .av-btn--ligne:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .av-modal__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+  .av-modal__nav button { background: none; border: 0; padding: 6px 0; font-size: 14px; letter-spacing: .04em; color: var(--ink); cursor: pointer; }
+  .av-modal__nav button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+  .av-modal__frise-titre { font-size: 11px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .av-modal__frise { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+  .av-pastille { aspect-ratio: 1; min-width: 0; border-radius: 50%; border: 1px solid var(--line); background: transparent; font-size: 12px; padding: 0; color: var(--ink); position: relative; cursor: pointer; transition: background-color .2s, color .2s; }
+  .av-pastille.ferme { color: #b9ad9c; border-style: dashed; cursor: default; }
+  .av-pastille.vu { background: var(--card); border-color: var(--card); }
+  .av-pastille.nouveau::after { content: ""; position: absolute; right: -1px; top: -1px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .av-pastille.courant { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .av-pastille:not(:disabled):not(.courant):hover { border-color: var(--ink); }
+  .av-modal__num, .av-points { display: none; }
+  .av-modal__fermer { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(250, 247, 240, .94); font-size: 24px; line-height: 1; cursor: pointer; }
+
+  /* message et bandeau « fenêtres qui vous attendent » */
+  .av-toast { position: fixed; left: 50%; bottom: 84px; z-index: 160; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--paper); padding: 12px 20px; border-radius: 999px; font-size: 15px; max-width: calc(100% - 32px); text-align: center; transition: opacity .3s var(--ease), transform .4s var(--ease); }
+  .av-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+  .av-rattrapage { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; }
+  .av-rattrapage__pt { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: av-pouls 2s ease-in-out infinite; }
+  .av-rattrapage__btn { border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 10px 18px 9px; font-size: 14px; font-weight: 500; letter-spacing: .02em; cursor: pointer; transition: background-color .3s var(--ease); }
+  .av-rattrapage__btn:hover { background: var(--accent-dark); }
+  .av-rattrapage.a-jour { color: var(--muted); font-size: 14px; }
+  @keyframes av-pouls { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.7); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .avent *, .av-modal * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+
+  /* ---------- tablette et mobile ---------- */
+  @media (max-width: 999px) {
+    .avent .scene { aspect-ratio: 5 / 4; }
+    .avent .tete { padding-top: 44px; padding-bottom: 40px; }
+    .avent .tete h1 { font-size: 40px; }
+    .avent .tete-sous { font-size: 19px; }
+    .avent .tete .filet { margin-top: 24px; }
+    .avent .tete-bas { grid-template-columns: 1fr; margin-top: 22px; gap: 28px; }
+    .avent .tete-texte { font-size: 17px; }
+    .avent .etat { min-width: 0; }
+    .avent .jour { grid-template-columns: 1fr; padding-top: 80px; gap: 32px; }
+    .avent .jour__texte h2, .avent .comment > h2 { font-size: 34px; }
+    .avent .etapes { grid-template-columns: 1fr; gap: 32px; }
+    .avent .comment { padding-top: 96px; padding-bottom: 80px; }
+  }
+  @media (max-width: 760px) {
+    .avent .nuit { padding-bottom: 24px; border-radius: calc(var(--radius) + 4px); }
+    .avent .scene { aspect-ratio: 4 / 5; max-height: none; min-height: 0; }
+    .avent .fen.est-aujourdhui:not(.ouverte)::before { font-size: 8px; letter-spacing: .1em; padding: 3px 6px 2px; }
+    .avent .legende { flex-direction: column; align-items: center; gap: 10px; }
+    .avent .jour__vignettes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .av-modal__serie { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .av-modal { padding: 0; place-items: end center; }
+    .av-modal__carte { grid-template-columns: 1fr; max-height: 94dvh; border-radius: 22px 22px 0 0; overflow: auto; }
+    .av-modal__texte { padding: 24px 20px 28px; overflow: visible; }
+    .av-modal__titre { font-size: 32px; }
+    .av-modal__actions .av-btn { flex: 1 1 100%; }
+  }
+</style>

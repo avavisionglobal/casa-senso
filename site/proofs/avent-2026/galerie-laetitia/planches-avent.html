@@ -1,0 +1,432 @@
+<title>Planches de l’Avent Casa Senso</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  /* Mise en page : une galerie calme. Le mois en planche-contact ; chaque jour, les photos de la série et l'aperçu du post. Charte Casa Senso. */
+  :root {
+    --fond: #FAF7F0; --carte: #F1EAE0; --surface: #FFFDF9; --encre: #1E1A17; --doux: #7A7067; --filet: #E6DDD0;
+    --olive: #404734; --ocre: #A69368;
+    --serif: 'Lora', Georgia, 'Times New Roman', serif; --sans: 'League Spartan', 'Helvetica Neue', Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --fond: #191714; --carte: #24211D; --surface: #221F1B; --encre: #F1EBE2; --doux: #A89E91; --filet: #35302B; --olive: #B4BE98; --ocre: #C9B68A; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --fond: #191714; --carte: #24211D; --surface: #221F1B; --encre: #F1EBE2; --doux: #A89E91; --filet: #35302B; --olive: #B4BE98; --ocre: #C9B68A; color-scheme: dark; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background: var(--fond); color: var(--encre); font-family: var(--sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 1240px; margin: 0 auto; padding-block: 32px 88px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3, p { margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+  .petit { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--doux); }
+  .doux { color: var(--doux); }
+  .lien-calme { border: 0; background: none; padding: 0; color: var(--doux); font-size: 14px; text-decoration: none; }
+  .lien-calme:hover { color: var(--encre); }
+  .lien-calme:disabled { opacity: .35; cursor: default; }
+
+  /* en-tête */
+  .tete { display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; }
+  .tete .marque { font-family: var(--serif); font-size: 19px; }
+  .tete h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.01em; margin-top: 18px; }
+  .tete .intro { max-width: 62ch; color: var(--doux); }
+  .avis { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 6px; background: var(--carte); font-size: 14px; }
+  .avis::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ocre); }
+
+  /* le mois */
+  .barre { padding: 18px 0 22px; border-top: 1px solid var(--filet); }
+  .mois { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 30px 18px; }
+  .carte { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+  .carte__img { aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--carte); }
+  .carte__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .carte:hover .carte__img img { transform: scale(1.025); }
+  .carte__ligne { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--doux); }
+  .carte__ligne .n { font-family: var(--serif); font-size: 17px; color: var(--encre); }
+  .carte__sujet { font-family: var(--serif); font-size: 16px; line-height: 1.3; text-wrap: balance; }
+
+  /* créatrices de la région */
+  .createurs { display: flex; flex-direction: column; gap: 12px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--filet); }
+  .createurs h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
+  .createurs .intro { max-width: 62ch; color: var(--doux); margin-bottom: 10px; }
+  .createurs .note { font-size: 13px; color: var(--doux); }
+  .theme { margin-top: 26px; }
+  .theme h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; }
+  .theme > p { font-size: 14px; color: var(--doux); margin: 4px 0 12px; max-width: 62ch; }
+  .liste__tete, .rangee { display: grid; grid-template-columns: minmax(0, 1fr) 110px minmax(0, 200px); gap: 16px; align-items: baseline; }
+  .liste__tete { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); padding-bottom: 10px; border-bottom: 1px solid var(--filet); }
+  .rangee { padding: 14px 0; border-bottom: 1px solid var(--filet); }
+  .rangee__nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
+  .rangee__nom b { font-family: var(--serif); font-weight: 400; font-size: 17px; }
+  .rangee__nom a { color: var(--olive); text-decoration: none; overflow-wrap: anywhere; }
+  .rangee__nom a:hover { color: var(--encre); }
+  .rangee__abo { font-variant-numeric: tabular-nums; }
+  .rangee__lieu { color: var(--doux); }
+
+  /* un jour */
+  .jour-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-bottom: 26px; }
+  .jour-tete h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; margin-top: 14px; }
+  .jour-tete h2 small { display: block; font-family: var(--sans); font-size: 14px; color: var(--doux); margin-top: 4px; }
+  .nav-jours { display: flex; gap: 22px; }
+  .atelier { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .bloc { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .bloc h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; }
+  .bloc .note { font-size: 14px; color: var(--doux); }
+  .bloc > .bloc { margin-bottom: 30px; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+  .photo { display: block; width: 100%; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--carte); aspect-ratio: 4 / 5; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .photo:hover img { transform: scale(1.03); }
+
+  /* aperçu du post */
+  .post { width: min(440px, 100%); background: var(--surface); border: 1px solid var(--filet); border-radius: 10px; overflow: hidden; }
+  .post__tete { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-size: 14px; }
+  .post__avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--olive); color: var(--fond); font-family: var(--serif); font-size: 13px; }
+  .post__carrousel { position: relative; }
+  .post__piste { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .post__piste::-webkit-scrollbar { display: none; }
+  .post__piste img { flex: 0 0 100%; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; background: var(--carte); cursor: zoom-in; }
+  .fleche { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0;
+    background: rgba(255, 255, 255, .94); color: #1E1A17; box-shadow: 0 2px 10px rgba(0, 0, 0, .22); transition: opacity .2s, transform .2s; }
+  .fleche svg { width: 20px; height: 20px; }
+  .fleche:hover { transform: scale(1.06); }
+  .fleche:disabled { opacity: .3; cursor: default; transform: none; }
+  .post__fleche { position: absolute; top: 50%; margin-top: -22px; }
+  .post__fleche.g { left: 10px; } .post__fleche.d { right: 10px; }
+  .post__compte { position: absolute; right: 12px; top: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(30, 26, 23, .72); color: #fff; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .post__points { display: flex; justify-content: center; gap: 2px; padding: 6px 0 0; }
+  .post__points button { width: 24px; height: 24px; border: 0; padding: 0; background: none; display: grid; place-items: center; }
+  .post__points button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--filet); transition: background .2s, transform .2s; }
+  .post__points button.on::before { background: var(--encre); transform: scale(1.2); }
+  .post__legende { padding: 8px 14px 16px; font-size: 14px; line-height: 1.45; }
+  .post__legende b { font-weight: 600; }
+  .post__legende .doux { display: block; margin-top: 6px; }
+
+  /* grande photo */
+  .loupe { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: rgba(15, 13, 11, .95); color: #F1EBE2;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 14px) max(16px, env(safe-area-inset-left, 0px)); }
+  .loupe__scene { position: relative; min-height: 0; touch-action: pan-y; }
+  .loupe img { width: 100%; height: 100%; object-fit: contain; }
+  .loupe .fleche { position: absolute; top: 50%; margin-top: -28px; width: 56px; height: 56px; }
+  .loupe .fleche svg { width: 24px; height: 24px; }
+  .loupe .fleche.g { left: 4px; } .loupe .fleche.d { right: 4px; }
+  .loupe__barre { display: flex; justify-content: center; align-items: center; gap: 22px; padding-top: 14px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .loupe__fermer { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(241, 235, 226, .4); background: none; color: #F1EBE2; font-size: 15px; }
+  .loupe__fermer:hover { background: rgba(241, 235, 226, .1); }
+
+  @media (max-width: 900px) { .atelier { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 620px) {
+    .liste__tete { display: none; }
+    .rangee { grid-template-columns: 1fr auto; gap: 2px 12px; }
+    .rangee__nom { grid-column: 1 / -1; }
+    .rangee__abo::after { content: " abonnés"; color: var(--doux); }
+    .rangee__abo.vide::after { content: ""; }
+    .rangee__lieu { text-align: right; }
+  }
+  @media (max-width: 520px) {
+    .mois { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+    .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .nav-jours { gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="page">
+  <header class="tete">
+    <p class="marque">casa senso</p>
+    <div>
+      <p class="petit">Calendrier de l’Avent 2026</p>
+      <h1>Les 24 planches</h1>
+    </div>
+    <p class="intro">Voici toutes les photos du shooting, rangées jour par jour, avec un aperçu de chaque post. Clique sur un jour pour voir sa série en grand.</p>
+    <p class="avis">Rien à remplir pour l’instant : les titres et les textes, on les fera ensemble ensuite.</p>
+  </header>
+
+  <section id="vue-mois" aria-label="Le mois de décembre">
+    <div class="barre"><p class="petit">Décembre</p></div>
+    <div class="mois" id="mois"></div>
+
+    <section class="createurs" aria-labelledby="titre-createurs">
+      <p class="petit">Pendant le calendrier</p>
+      <h2 id="titre-createurs">Créatrices de la région</h2>
+      <p class="intro">L’idée : travailler avec deux ou trois créatrices de la région pendant l’Avent pour faire connaître Casa Senso, par exemple en leur envoyant des sets de table ou en organisant un moment dans un restaurant. Je les ai rangées par thème : clique sur un compte pour voir ce qu’elle publie, et dis-moi celles qui te parlent :)</p>
+      <div id="createurs"></div>
+      <p class="note">« ≈ » : nombre arrondi, à revérifier sur le compte. « — » : non relevé.</p>
+    </section>
+  </section>
+
+  <section id="vue-jour" hidden>
+    <div class="jour-tete">
+      <div>
+        <a class="lien-calme" href="#" id="retour">← Le mois</a>
+        <h2 id="jour-titre"></h2>
+      </div>
+      <div class="nav-jours">
+        <button class="lien-calme" id="prec">‹ Précédent</button>
+        <button class="lien-calme" id="suiv">Suivant ›</button>
+      </div>
+    </div>
+    <div class="atelier">
+      <div class="bloc">
+        <div class="bloc" id="retouches" hidden>
+          <h3>Les photos retouchées</h3>
+          <p class="note" id="note-retouches"></p>
+          <div class="photos" id="photos-retouches"></div>
+        </div>
+        <h3>Toute la série</h3>
+        <p class="note" id="note-photos"></p>
+        <div class="photos" id="photos"></div>
+      </div>
+      <div class="bloc">
+        <h3>Aperçu du post</h3>
+        <article class="post">
+          <div class="post__tete"><span class="post__avatar" aria-hidden="true">cs</span><b>casa_senso.ch</b></div>
+          <div class="post__carrousel">
+            <div class="post__piste" id="piste" tabindex="0" aria-label="Photos du post"></div>
+            <button class="fleche post__fleche g" id="pg" aria-label="Photo précédente"></button>
+            <button class="fleche post__fleche d" id="pd" aria-label="Photo suivante"></button>
+            <span class="post__compte" id="pcompte" aria-hidden="true"></span>
+          </div>
+          <div class="post__points" id="ppoints"></div>
+          <p class="post__legende" id="plegende"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="loupe" id="loupe" hidden role="dialog" aria-modal="true" aria-label="Photo en grand">
+  <div class="loupe__scene" id="loupe-scene">
+    <img id="loupe-img" alt="">
+    <button class="fleche g" id="loupe-prec" aria-label="Photo précédente"></button>
+    <button class="fleche d" id="loupe-suiv" aria-label="Photo suivante"></button>
+  </div>
+  <div class="loupe__barre">
+    <span id="loupe-info"></span>
+    <button class="loupe__fermer" id="loupe-fermer">Fermer</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const r = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  /* Les 24 jours dans l'ordre du calendrier : deux tables, puis un sapin ou un buffet ; couleurs proches espacées.
+     [sujet, type, photos de la série, trois photos d'exemple pour l'aperçu, remarque] */
+  const JOURS = [
+    ['Table de la luge, vaisselle alpine verte', 'Table', r(1, 6), [1, 2, 4], 'Les photos 5 et 6 sont presque identiques.'],
+    ['Table terracotta et noir', 'Table', r(33, 38), [33, 35, 38]],
+    ['Sapin vert en pot, poinsettias dorés', 'Sapin', r(20, 23), [20, 21, 23]],
+    ['Table rouge « All you need is Christmas »', 'Table', r(51, 54), [51, 52, 54]],
+    ['Table lilas et pêche, tout en douceur', 'Table', r(83, 88), [88, 85, 87]],
+    ['Buffet aux sapins de papier et vitrines', 'Buffet', r(44, 47), [46, 44, 47], 'Les photos 44 et 45 sont presque identiques et en paysage.'],
+    ['Table naturelle, rotin et bois', 'Table', r(39, 43), [39, 40, 42]],
+    ['Couronne dorée, assiettes casse-noisettes', 'Table', r(70, 73), [73, 70, 71]],
+    ['Sapin floqué gourmand, ornements colorés', 'Sapin', r(11, 15), [11, 12, 14]],
+    ['Table pain d’épices, sets imprimés', 'Table', r(60, 64), [60, 62, 63]],
+    ['Table lilas, rose et noir, objets pop', 'Table', r(89, 95), [95, 91, 92]],
+    ['Lettres lumineuses « Noël », cerf blanc et luge', 'Buffet', r(48, 50), [48, 49, 50]],
+    ['Table rouge et verte, esprit pull de Noël', 'Table', r(16, 19), [16, 17, 19]],
+    ['Table blanc et or, chiens ballons dorés', 'Table', r(74, 78), [78, 75, 74]],
+    ['Sapin floqué, rose poudré et fleurs séchées', 'Sapin', r(7, 10), [7, 8, 9]],
+    ['Table vert sauge, petites maisons blanches', 'Table', r(24, 28), [24, 26, 27]],
+    ['Table lilas, assiettes rayées et gerberas', 'Table', r(96, 100), [100, 96, 99]],
+    ['Buffet des casse-noisettes', 'Buffet', r(110, 114), [112, 113, 114], 'Les photos 110 et 111 sont presque identiques et en paysage.'],
+    ['Table pain d’épices, sets rouges', 'Table', r(55, 59), [55, 56, 58]],
+    ['Table noir et or « All I want for Christmas is you »', 'Table', r(79, 82), [82, 79, 81]],
+    ['Sapin vert en pot, poinsettias rouges', 'Sapin', r(29, 32), [29, 30, 31]],
+    ['Table lilas et noir, assiettes à pois', 'Table', r(101, 105), [101, 104, 102]],
+    ['Table velours rouge et vert', 'Table', r(65, 69), [65, 67, 68]],
+    ['Buffet du Père Noël', 'Buffet', r(106, 109), [107, 109, 108], 'La photo 106 est en paysage.'],
+  ].map(([sujet, type, photos, apercu, note]) => ({ sujet, type, photos, apercu, note: note || '', retouches: [] }));
+
+  /* jours retouchés : nappe et lumière seulement, objets inchangés (lot du 25.11.2026) */
+  /* [nombre de photos retouchées, ce qui change] ; la photo 1 sert de couverture */
+  const RETOUCHES = {
+    1: [6, 'Nappe en lin vert sapin, photophores allumés.'],
+    2: [6, 'Nappe en lin anthracite, photophores allumés.'],
+    3: [4, 'Paquets, nœud en lin et lanterne au pied du sapin ; lumière plus chaude sur les détails.'],
+    4: [3, 'Nappe en lin rouge.'],
+    5: [5, 'Nappe en satin doré, photophores allumés.'],
+    6: [4, 'Bougies allumées et guirlande de sapin sur le buffet, petites lumières dans les vitrines.'],
+    7: [5, 'Nappe en lin chocolat, photophores allumés.'],
+    8: [4, 'Nappe en lin vert bouteille, photophores et bougies allumés.'],
+    9: [5, 'Pied du sapin recomposé (paquets, rubans, lanterne), micro-lumières dans les branches.'],
+    10: [5, 'Nappe en lin naturel, photophores allumés, bougies sur le buffet.'],
+    11: [7, 'Nappe en lin vieux rose, bougie et photophores allumés.'],
+    12: [3, 'Lettres « Noël » allumées, photophores dans la neige.'],
+    13: [4, 'Nappe en lin rouge, photophores allumés.'],
+    14: [5, 'Nappe en satin doré, photophores allumés.'],
+    15: [4, 'Pied du sapin recomposé (paquets rose poudré, lanterne), micro-lumières dans les branches.'],
+    16: [5, 'Nappe en lin sauge, bougies allumées, maisonnettes éclairées.'],
+    17: [5, 'Nappe en lin anthracite, bougie et photophores allumés.'],
+    18: [5, 'Guirlande de sapin lumineuse et bougies sur le buffet.'],
+    19: [4, 'Nappe en lin rouge, photophores allumés.'],
+    20: [4, 'Nappe en satin ivoire, photophores allumés.'],
+    21: [4, 'Micro-lumières dans les branches du sapin.'],
+    22: [5, 'Nappe en lin anthracite, photophores et lanterne allumés.'],
+    23: [5, 'Nappe en lin rouge, photophores allumés.'],
+    24: [4, 'Guirlande lumineuse et bougies sur le buffet ; texte du sac conservé.'],
+  };
+  for (const [jour, [nb, texte]] of Object.entries(RETOUCHES)) {
+    const j = JOURS[jour - 1], k = String(jour).padStart(2, '0');
+    j.retouches = Array.from({ length: nb }, (_, i) => k + '-' + (i + 1));
+    j.apercu = j.retouches.slice(0, 3);
+    j.texteRetouche = texte;
+  }
+
+  /* une photo est soit un numéro du photographe, soit une retouche ('01-1') */
+  const p3 = n => String(n).padStart(3, '0');
+  const vignette = n => typeof n === 'string' ? 'img/rt-' + n + '.jpg' : 'img/t-' + p3(n) + '.jpg';
+  const grande = n => typeof n === 'string' ? 'img/r-' + n + '.jpg' : 'img/g-' + p3(n) + '.jpg';
+  const nomPhoto = n => typeof n === 'string' ? 'Retouche ' + n.slice(-1) : 'Photo ' + n;
+  const dateLongue = n => new Date(2026, 11, n).toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dateCourte = n => new Date(2026, 11, n).toLocaleDateString('fr-CH', { weekday: 'short', day: 'numeric', month: 'short' });
+  const $ = id => document.getElementById(id);
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null && v !== false) el.setAttribute(k, v === true ? '' : v);
+    for (const c of kids.flat()) if (c != null) el.append(c);
+    return el;
+  }
+
+  /* le mois */
+  $('mois').replaceChildren(...JOURS.map((j, i) => {
+    const n = i + 1;
+    return h('a', { class: 'carte', href: '#jour-' + n, 'aria-label': 'Jour ' + n + ', ' + j.sujet },
+      h('span', { class: 'carte__img' }, h('img', { src: vignette(j.apercu[0]), alt: '', loading: 'lazy' })),
+      h('span', { class: 'carte__ligne' }, h('span', { class: 'n' }, String(n)), h('span', {}, dateCourte(n) + ' · ' + j.type + (j.retouches.length ? ' · retouché' : ''))),
+      h('span', { class: 'carte__sujet' }, j.sujet));
+  }));
+
+  /* créatrices et partenaires par thème : [nom, compte Instagram ou adresse web, abonnés (ou ''), lieu (ou '')] */
+  const THEMES = [
+    ['Bons plans et sorties dans la région', 'Elles font découvrir des adresses et des activités : idéales pour présenter Casa Senso à un public local.', [
+      ['Maureen', 'fromswitzerlandtoworld', '16 093', 'Neuchâtel'],
+      ['Léa Struchen', 'leaenjoyoff', '', 'Lausanne'],
+      ['Bing Lustria', 'bing.lustria', '4 034', ''],
+    ]],
+    ['Famille et maison', 'Le quotidien à la maison et les traditions de Noël : le bon angle pour un sapin ou une table à refaire chez soi.', [
+      ['Isabelle Gasser', 'la.suisse.en.famille', '≈ 52 000', 'Suisse'],
+      ['Charlotte', 'ma_vie_de_maman_voyageuse', '≈ 38 000', 'Suisse et France'],
+      ['Selona Mauron', 'byselo_', '≈ 17 500', 'Genève'],
+      ['Mademoiselle B', 'mademoiselleb.ch', '≈ 14 000', ''],
+      ['Vanina', 'vanina.ch', '10 170', ''],
+      ['Élodie', 'elodyie_mi', '4 918', ''],
+      ['Harmonie Keller Matthey', 'harmoniekmatthey', '', 'Neuchâtel'],
+    ]],
+    ['Tables, restaurants et recettes', 'Pour un moment au restaurant ou une table de fête autour d’un plat.', [
+      ['Cindy', 'hungryinswitzerland', '7 177', 'Neuchâtel, Vaud, Zurich'],
+      ['Barbara Romano', 'barbara.romano.m', '6 696', ''],
+      ['Laura', 'lesescapadesdelaura', '', 'Suisse romande'],
+      ['Margaux Seydoux', 'margauxcestdoux', '', 'Canton de Fribourg'],
+    ]],
+  ];
+  const rangee = ([nom, compte, abo, lieu]) => {
+    const web = compte.startsWith('https://');
+    return h('div', { class: 'rangee', role: 'row' },
+      h('span', { class: 'rangee__nom', role: 'cell' }, h('b', {}, nom),
+        h('a', { href: web ? compte : 'https://www.instagram.com/' + compte + '/', target: '_blank', rel: 'noopener' },
+          (web ? compte.replace(/^https:\/\/|\/$/g, '') : '@' + compte) + ' ↗')),
+      h('span', { class: 'rangee__abo' + (abo ? '' : ' vide'), role: 'cell' }, abo || '—'),
+      h('span', { class: 'rangee__lieu', role: 'cell' }, lieu || '—'));
+  };
+  $('createurs').replaceChildren(...THEMES.map(([titre, phrase, liste]) =>
+    h('div', { class: 'theme' }, h('h3', {}, titre), h('p', {}, phrase),
+      h('div', { class: 'liste', role: 'table', 'aria-label': titre },
+        h('div', { class: 'liste__tete', role: 'row' }, h('span', { role: 'columnheader' }, 'Compte'), h('span', { role: 'columnheader' }, 'Abonnés'), h('span', { role: 'columnheader' }, 'Lieu')),
+        ...liste.map(rangee)))));
+
+  /* un jour */
+  let courant = 0, pIndex = 0;
+  function rendreJour(n) {
+    const j = JOURS[n - 1];
+    $('jour-titre').replaceChildren('Jour ' + n, h('small', {}, dateLongue(n) + ' · ' + j.type + ' · ' + j.sujet));
+    $('prec').disabled = n <= 1; $('suiv').disabled = n >= 24;
+    const tuiles = liste => liste.map((num, i) => {
+      const b = h('button', { class: 'photo', type: 'button', 'aria-label': 'Voir ' + nomPhoto(num).toLowerCase() + ' en grand' }, h('img', { src: vignette(num), alt: '', loading: 'lazy' }));
+      b.addEventListener('click', () => ouvrirLoupe(liste, i));
+      return b;
+    });
+    $('retouches').hidden = !j.retouches.length;
+    if (j.retouches.length) {
+      $('note-retouches').textContent = j.texteRetouche + ' Les tables et les objets ne changent pas.';
+      $('photos-retouches').replaceChildren(...tuiles(j.retouches));
+    }
+    $('note-photos').textContent = j.photos.length + ' photos dans la série' + (j.retouches.length ? ', telles que livrées par le photographe.' : '.') + (j.note ? ' ' + j.note : '');
+    $('photos').replaceChildren(...tuiles(j.photos));
+    $('piste').replaceChildren(...j.apercu.map((num, i) => {
+      const img = h('img', { src: grande(num), alt: 'Photo ' + (i + 1) + ' sur ' + j.apercu.length + ', cliquer pour agrandir' });
+      img.addEventListener('click', () => ouvrirLoupe(j.apercu, i));
+      return img;
+    }));
+    $('ppoints').replaceChildren(...j.apercu.map((_, i) => {
+      const b = h('button', { type: 'button', 'aria-label': 'Photo ' + (i + 1) });
+      b.addEventListener('click', () => allerA(i));
+      return b;
+    }));
+    $('piste').scrollLeft = 0;
+    $('plegende').replaceChildren(h('b', {}, 'Jour ' + n), ' · Titre et texte à venir.',
+      h('span', { class: 'doux' }, j.retouches.length ? 'Les trois photos retouchées.' : 'Ici, trois photos de la série pour l’exemple.'));
+    majPoints();
+  }
+  function majPoints() {
+    const piste = $('piste'), nb = piste.children.length;
+    const i = nb ? Math.round(piste.scrollLeft / Math.max(1, piste.clientWidth)) : 0; pIndex = i;
+    [...$('ppoints').children].forEach((x, k) => { x.classList.toggle('on', k === i); x.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    $('pg').disabled = i <= 0; $('pd').disabled = i >= nb - 1;
+    $('pcompte').textContent = nb ? (i + 1) + ' / ' + nb : '';
+  }
+  const lisse = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  function allerA(i) { const p = $('piste'); i = Math.max(0, Math.min(p.children.length - 1, i)); p.scrollTo({ left: i * p.clientWidth, behavior: lisse }); }
+  $('piste').addEventListener('scroll', () => requestAnimationFrame(majPoints), { passive: true });
+  $('pg').addEventListener('click', () => allerA(pIndex - 1));
+  $('pd').addEventListener('click', () => allerA(pIndex + 1));
+  $('piste').addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); allerA(pIndex - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); allerA(pIndex + 1); }
+  });
+  /* flèches dessinées (plus nettes qu'un caractère) */
+  const svgFleche = sens => { const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    s.setAttribute('viewBox', '0 0 20 20'); s.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', sens < 0 ? 'M12.5 4 6.5 10l6 6' : 'M7.5 4l6 6-6 6'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+    s.append(p); return s; };
+  for (const [id, sens] of [['pg', -1], ['pd', 1], ['loupe-prec', -1], ['loupe-suiv', 1]]) $(id).append(svgFleche(sens));
+  $('prec').addEventListener('click', () => { location.hash = 'jour-' + (courant - 1); });
+  $('suiv').addEventListener('click', () => { location.hash = 'jour-' + (courant + 1); });
+  $('retour').addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); route(); });
+
+  /* grande photo */
+  let L = { liste: [], i: 0 };
+  function ouvrirLoupe(liste, i) { L = { liste, i }; majLoupe(); $('loupe').hidden = false; $('loupe-fermer').focus(); }
+  function majLoupe() { const n = L.liste[L.i]; $('loupe-img').src = grande(n); $('loupe-img').alt = nomPhoto(n); $('loupe-info').textContent = nomPhoto(n) + ' · ' + (L.i + 1) + ' sur ' + L.liste.length; }
+  const fermerLoupe = () => { $('loupe').hidden = true; };
+  $('loupe-fermer').addEventListener('click', fermerLoupe);
+  $('loupe-prec').addEventListener('click', () => { L.i = (L.i - 1 + L.liste.length) % L.liste.length; majLoupe(); });
+  $('loupe-suiv').addEventListener('click', () => { L.i = (L.i + 1) % L.liste.length; majLoupe(); });
+  $('loupe').addEventListener('click', e => { if (e.target === $('loupe') || e.target === $('loupe-scene')) fermerLoupe(); });
+  /* glisser au doigt dans la vue en grand */
+  let x0 = null;
+  $('loupe-scene').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  $('loupe-scene').addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (dx > 50) $('loupe-prec').click(); else if (dx < -50) $('loupe-suiv').click();
+  });
+  document.addEventListener('keydown', e => {
+    if ($('loupe').hidden) return;
+    if (e.key === 'Escape') fermerLoupe();
+    if (e.key === 'ArrowLeft') $('loupe-prec').click();
+    if (e.key === 'ArrowRight') $('loupe-suiv').click();
+  });
+
+  /* routes : #jour-9 ou le mois */
+  function route() {
+    const m = location.hash.match(/^#jour-(\d{1,2})$/);
+    const n = m ? Math.min(24, Math.max(1, +m[1])) : 0;
+    const change = n !== courant; courant = n;
+    $('vue-mois').hidden = !!n; $('vue-jour').hidden = !n;
+    if (n) { rendreJour(n); if (change) window.scrollTo(0, 0); }
+  }
+  addEventListener('hashchange', route);
+  route();
+})();
+</script>

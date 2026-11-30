@@ -8,7 +8,7 @@ D=$(mktemp -d)/avent-deploy
 SITE=https://casa-senso-apercu.vercel.app
 mkdir -p "$D/captures" "$D/assets" "$D/.vercel"
 cp "$SRC"/index.html "$SRC"/a-maison.html "$SRC"/c-guirlande.html "$SRC"/shared.js "$SRC"/shared.css "$D"/
-cp "$SRC"/assets/* "$D/assets/"
+cp -R "$SRC"/assets/. "$D/assets/"
 cp "$SRC"/captures/{a-desktop-ecran,a-mobile,c-desktop-ecran,c-mobile}.png "$D/captures/"
 for f in "$D"/a-maison.html "$D"/c-guirlande.html "$D"/shared.js; do
   sed -i '' -e "s#href=\"/\"#href=\"$SITE/\"#g" -e "s#href=\"/contact\"#href=\"$SITE/contact\"#g" -e "s#href: '/contact'#href: '$SITE/contact'#g" "$f"

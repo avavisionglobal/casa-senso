@@ -80,7 +80,7 @@
   .fen__linteau::before { content: ""; position: absolute; left: -3px; right: -3px; top: -5cqw; height: 6cqw; background: var(--neige); border-radius: 6px 6px 2px 2px; }
   .fen__cadre { position: absolute; inset: 0; border: 2px solid var(--ink); background: #14161A; overflow: hidden; }
   .fen__vitre { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity .7s .25s var(--ease), transform .8s var(--ease); }
-  .fen__vitre::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(244, 201, 122, .22), rgba(233, 165, 75, .12)); mix-blend-mode: multiply; }
+
   .fen__lueur { position: absolute; inset: 0; background: radial-gradient(circle at 50% 62%, var(--lumiere) 0%, var(--lumiere-2) 45%, #7a4a1f 100%); opacity: 0; transition: opacity .5s var(--ease); }
   .fen__croix { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s .35s;
     background: linear-gradient(var(--ink), var(--ink)) center / 3px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) center 40% / 100% 3px no-repeat; }
@@ -100,7 +100,7 @@
     background: linear-gradient(180deg, #9C8565, #7A6449); border: 1.5px solid var(--ink); border-radius: 1px 1px 4px 4px; }
   .fen__jardin::before { content: ""; position: absolute; left: -6%; right: -6%; bottom: 70%; height: 24cqw;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cg fill='none' stroke='%237D8C66' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 29 Q16 14 30 7'/%3E%3Cpath d='M17 21 L11 13 M22 17 L29 21 M24 12 L20 4'/%3E%3Cpath d='M36 29 Q48 11 58 3'/%3E%3Cpath d='M45 20 L38 12 M49 15 L57 18 M53 9 L48 3'/%3E%3Cpath d='M66 29 Q78 13 94 6'/%3E%3Cpath d='M75 22 L70 12 M81 17 L90 21 M86 11 L84 3'/%3E%3Cpath d='M98 29 Q106 17 116 12'/%3E%3Cpath d='M104 22 L100 15 M108 19 L115 22'/%3E%3C/g%3E%3Cg fill='%23A69368'%3E%3Ccircle cx='33' cy='23' r='3.2'/%3E%3Ccircle cx='38' cy='26' r='2.6'/%3E%3Ccircle cx='63' cy='22' r='3.2'/%3E%3Ccircle cx='96' cy='23' r='3'/%3E%3C/g%3E%3Cg fill='%23FBF8F2'%3E%3Cellipse cx='27' cy='9' rx='6' ry='2.2'/%3E%3Cellipse cx='55' cy='5' rx='6' ry='2.2'/%3E%3Cellipse cx='90' cy='7' rx='6' ry='2.2'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
-  .fen__tag { position: absolute; left: 7cqw; top: 7cqw; z-index: 1; font-size: 11px; letter-spacing: .08em; background: rgba(22, 24, 28, .72); color: var(--paper); padding: 2px 6px; border-radius: 4px; opacity: 0; transition: opacity .3s .7s; }
+  .fen__tag { position: absolute; left: 7cqw; top: 7cqw; z-index: 1; font-size: 11px; letter-spacing: .08em; background: rgba(250, 247, 240, .92); color: var(--ink); padding: 2px 6px; border-radius: 999px; opacity: 0; transition: opacity .3s .7s; }
 
   /* états */
   .fen.ferme .fen__num { color: rgba(236, 227, 210, .5); }
@@ -115,7 +115,9 @@
   .fen.nouveau:hover .fen__volet.d, .fen.nouveau:focus-visible .fen__volet.d { transform: rotateY(30deg); }
   .fen.est-aujourdhui::before { content: "Aujourd’hui"; position: absolute; left: 50%; top: -15cqw; transform: translate(-50%, -100%); z-index: 6; white-space: nowrap;
     font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--lumiere); background: rgba(19, 17, 14, .88); border: 1px solid rgba(201, 164, 92, .6); padding: 4px 9px 3px; border-radius: 999px; }
-  .fen.vu .fen__vitre, .fen.vu .fen__croix, .fen.vu .fen__tag { opacity: 1; }
+  .fen.vu .fen__vitre, .fen.vu .fen__tag { opacity: 1; }
+  .fen.vu .fen__lueur, .fen.vu:not(.rond) .fen__jardin { display: none; }
+  .fen.vu .fen__cadre { background: #F4EEE4; }
   .fen.vu .fen__lueur { opacity: .55; }
   .fen.vu .fen__volet.g { transform: rotateY(-114deg); }
   .fen.vu .fen__volet.d { transform: rotateY(114deg); }
@@ -176,7 +178,7 @@
   .legende i { width: 12px; height: 16px; border: 1px solid #A79E90; }
   .legende .l1 { background: repeating-linear-gradient(180deg, var(--volet) 0 4px, var(--volet-2) 4px 5px); }
   .legende .l2 { background: radial-gradient(var(--lumiere), var(--lumiere-2)); box-shadow: 0 0 10px var(--lumiere); }
-  .legende .l3 { background: url(assets/p05.jpg) center / cover; }
+  .legende .l3 { background: url(assets/jours/j01-1-t.jpg) center / cover; }
 
   /* ---------- la planche du jour, mise en avant comme un objet ---------- */
   .jour { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 120px 16px 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 84px); align-items: center; }
@@ -196,6 +198,11 @@
   .jour__texte h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.08; margin: 18px 0 18px; }
   .jour__texte p:not(.mention) { color: #CFC6B8; font-size: 17px; max-width: 440px; }
   .jour__texte .av-btn { margin-top: 30px; }
+  .jour__serie { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(201, 164, 92, .3); }
+  .jour__texte p.jour__serie-titre { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--laiton); margin-bottom: 14px; }
+  .jour__vignettes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .jour__vignettes button { width: 64px; aspect-ratio: 4 / 5; padding: 0; border: 1px solid rgba(201, 164, 92, .35); background: #0F0D0B center / cover no-repeat; opacity: .82; transition: opacity .25s, border-color .25s, transform .25s var(--ease); }
+  .jour__vignettes button:hover, .jour__vignettes button:focus-visible { opacity: 1; border-color: var(--laiton); transform: translateY(-2px); }
 
   /* ---------- comment ça marche ---------- */
   .comment { max-width: 1080px; margin: 0 auto; padding: 140px 16px 0; }
@@ -250,6 +257,7 @@
     .comment { padding-top: 96px; }
     .jour { grid-template-columns: 1fr; padding-top: 80px; gap: 28px; }
     .jour__voile i::after { font-size: 22px; }
+    .jour__vignettes button { width: calc((100% - 50px) / 6); }
   }
 </style>
 </head>
@@ -340,6 +348,10 @@
       <p class="mention" id="jour-quand"></p>
       <h2 id="jour-titre"></h2>
       <p id="jour-desc"></p>
+      <div class="jour__serie" id="jour-serie" hidden>
+        <p class="jour__serie-titre" id="jour-serie-titre"></p>
+        <div class="jour__vignettes" id="jour-vignettes"></div>
+      </div>
       <a class="av-btn av-btn--plein" id="jour-btn" href="#"></a>
     </div>
   </section>
@@ -443,11 +455,25 @@
 
   /* la planche du jour */
   const J = { sec: document.getElementById('jour'), img: document.getElementById('jour-img'), quand: document.getElementById('jour-quand'),
-              titre: document.getElementById('jour-titre'), desc: document.getElementById('jour-desc'), btn: document.getElementById('jour-btn') };
+              titre: document.getElementById('jour-titre'), desc: document.getElementById('jour-desc'), btn: document.getElementById('jour-btn'),
+              serie: document.getElementById('jour-serie'), serieTitre: document.getElementById('jour-serie-titre'), vignettes: document.getElementById('jour-vignettes') };
+  let serieDe = 0;
+  function renderSerie(d, visible) {
+    J.serie.hidden = !visible;
+    if (!visible || serieDe === d.n) return;
+    serieDe = d.n;
+    J.serieTitre.textContent = 'La série · ' + d.photos.length + ' photos';
+    J.vignettes.replaceChildren(...d.vignettes.map((v, i) => {
+      const b = h('button', { style: 'background-image:url(' + v + ')', 'aria-label': 'Voir la photo ' + (i + 1) + ' sur ' + d.photos.length });
+      b.addEventListener('click', () => Avent.open(d.n, { photo: i }));
+      return b;
+    }));
+  }
   const INSTA = 'https://www.instagram.com/casa_senso.ch/';
   function renderJour() {
     const t = Avent.today;
     J.sec.classList.toggle('avant', t === 0);
+    if (t === 0) J.serie.hidden = true;
     if (t === 0) {
       J.img.src = 'assets/batisse-creme.png'; J.img.alt = '';
       J.quand.textContent = 'Ouverture le 1er décembre';
@@ -467,8 +493,9 @@
       J.desc.textContent = 'Les volets sont encore fermés. Ouvrez-les pour découvrir l’ambiance du ' + t + ' décembre.';
       J.btn.textContent = 'Ouvrir les volets';
     } else {
-      J.titre.textContent = d.titre; J.desc.textContent = d.texte; J.btn.textContent = 'Revoir la planche';
+      J.titre.textContent = d.titre; J.desc.textContent = d.texte; J.btn.textContent = d.photos.length > 1 ? 'Voir la série en grand' : 'Revoir la planche';
     }
+    renderSerie(d, st === 'vu' && d.photos.length > 1);
   }
   J.btn.addEventListener('click', e => {
     const t = Avent.today; if (t === 0) return;

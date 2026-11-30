@@ -24,6 +24,9 @@ import igBuffet from '../assets/images/accueil/insta-maison-buffet.jpg';
 import traitFauteuil from '../assets/images/traits/fauteuil-encre.png';
 import traitPorte from '../assets/images/traits/transformation-encre.png';
 import traitMaison from '../assets/images/traits/batisse-creme.png';
+// Noël 2026 (27.11.2026) : versions de saison des dessins, lot outputs/batches/CASA-NOEL-ACCUEIL-20261127 (GPT Image 2.5).
+import traitFauteuilNoel from '../assets/images/noel/fauteuil-noel-encre.png';
+import traitPorteNoel from '../assets/images/noel/porte-noel-encre.png';
 
 const instagram = 'https://www.instagram.com/casa_senso.ch/';
 
@@ -56,7 +59,7 @@ const insta = [
       ))}
     </div>
     <div class="hero-texte">
-      <p class="hero-kicker">Casa Senso · Neuchâtel</p>
+      <p class="hero-kicker"><span class="hors-noel">Casa Senso · Neuchâtel</span><span class="si-noel">Casa Senso · Noël à Neuchâtel</span></p>
       <h1 class="titre-serif">De l'idée à la <em>réalisation</em></h1>
       <p class="hero-sous">Le plaisir de choisir. La liberté de déléguer.</p>
     </div>
@@ -64,7 +67,8 @@ const insta = [
 
   <!-- 2. Intro (textes du site actuel) -->
   <section class="intro" data-stagger="120">
-    <Image class="trait" src={traitFauteuil} alt="" width={120} />
+    <Image class="trait hors-noel" src={traitFauteuil} alt="" width={120} />
+    <Image class="trait trait-noel si-noel" src={traitFauteuilNoel} alt="" width={150} />
     <h2 class="titre-serif">Des espaces pensés pour <em>vous</em>, jusque dans les moindres détails.</h2>
     <h3>Votre intérieur mérite de refléter votre personnalité, vos envies et votre façon de vivre.</h3>
     <div class="intro-texte">
@@ -125,7 +129,8 @@ const insta = [
           <a class="lien" href="/prestations">Découvrez mes prestations <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <Image class="carte-trait" src={traitPorte} alt="" width={260} />
+      <Image class="carte-trait hors-noel" src={traitPorte} alt="" width={260} />
+      <Image class="carte-trait si-noel" src={traitPorteNoel} alt="" width={300} />
     </div>
   </section>
 
@@ -156,6 +161,7 @@ const insta = [
   const play = () => { clearInterval(timer); if (!reduced && slides.length > 1) timer = window.setInterval(next, 6000); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else play(); });
   play();
+
 </script>
 
 <style>
@@ -177,6 +183,10 @@ const insta = [
     .hero-texte > * { animation: cs-up 1.2s var(--ease) both; }
     .hero-texte .hero-sous { animation-delay: .25s; }
   }
+
+  /* ---------- Noël : dessin de saison de l'intro, motif crème sur la citation ---------- */
+  .intro :global(.trait.trait-noel) { width: 150px; }
+  :global(html.noel) .citation-bloc { background-image: linear-gradient(rgba(64, 71, 52, .8), rgba(64, 71, 52, .8)), url(/noel/motif-creme.png); background-size: auto, 300px; }
 
   /* ---------- 2. Intro ---------- */
   .intro { padding: 130px 20px 140px; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -268,6 +278,7 @@ const insta = [
     .hero-kicker { font-size: 12px; }
 
     .intro { padding: 72px 20px 80px; }
+    .intro :global(.trait.trait-noel) { width: 116px; }
     .intro :global(.trait) { width: 76px; margin-bottom: 22px; }
     .intro h2 { font-size: 32px; }
     .intro h3 { font-size: 18px; margin-top: 18px; }

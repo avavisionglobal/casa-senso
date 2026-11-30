@@ -1,0 +1,65 @@
+---
+// Page de travail (28.11.2026), à supprimer avant la mise en ligne : Laetitia choisit la version de la Maison de l'Avent.
+// A · la maison sur la table (/avent) ; B · la maison aux volets dessinée (/avent-maison-dessinee). Mêmes 24 jours, date simulée au 6 décembre.
+// Écrite pour Laetitia : tutoiement.
+import Base from '../layouts/Base.astro';
+const versions = [
+  { lettre: 'A', titre: 'La maison sur la', em: 'table', href: '/avent?jour=6', img: '/avent/choix/table.jpg',
+    alt: 'La maison sur la table : un calendrier en carton illustré en forme de maison, posé au milieu d’une table de fête aux bougies',
+    texte: 'Un calendrier en carton illustré, posé au milieu d’une table de fête aux bougies. Chaque matin, deux volets s’ouvrent et la photo du jour apparaît derrière la fenêtre.' },
+  { lettre: 'B', titre: 'La maison aux', em: 'volets', href: '/avent-maison-dessinee?jour=6', img: '/avent/choix/dessin.jpg',
+    alt: 'La maison aux volets : la maison dessinée de Casa Senso dans la neige, ses fenêtres aux volets verts',
+    texte: 'La maison dessinée de Casa Senso, dans la neige. La fenêtre du jour laisse filtrer la lumière jusqu’à ce que tu l’ouvres, puis elle reste ouverte.' },
+];
+---
+<Base title="La Maison de l’Avent · choisis ta version | Casa Senso" description="Deux versions de la Maison de l’Avent de Casa Senso.">
+  <div class="choix conteneur">
+    <header class="choix__tete">
+      <p class="mention">La Maison de l’Avent · ton choix</p>
+      <h1 class="titre-serif">Quelle maison pour ton <em>calendrier</em> ?</h1>
+      <p class="choix__texte">Deux versions, les mêmes vingt-quatre jours et les mêmes photos. Ouvre-les, clique sur les fenêtres, puis dis-nous laquelle tu préfères.</p>
+    </header>
+    <div class="choix__grille">
+      {versions.map(v => (
+        <a class="carte" href={v.href}>
+          <span class="carte__img"><img src={v.img} alt={v.alt} width="880" height="1100" loading="eager" /></span>
+          <span class="carte__lettre">Version {v.lettre}</span>
+          <span class="carte__titre titre-serif">{v.titre} <em>{v.em}</em></span>
+          <span class="carte__texte">{v.texte}</span>
+          <span class="carte__btn">
+            Voir cette version
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8.5 14h10.5M14.5 9.5 19 14l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+        </a>
+      ))}
+    </div>
+    <p class="choix__note">Pour que tu voies le calendrier en marche, la date est réglée sur le 6 décembre : les fenêtres 1 à 5 sont passées, la 6 est celle du jour. La barre « Démo », en bas de l’écran, permet de changer de jour.</p>
+  </div>
+</Base>
+
+<style>
+  .choix { padding-top: 76px; padding-bottom: 120px; }
+  .choix__tete { max-width: 760px; display: flex; flex-direction: column; gap: 14px; }
+  .choix__tete h1 { font-size: 56px; line-height: 1.1; }
+  .choix__texte { font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 60ch; }
+  .choix__grille { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .carte { display: flex; flex-direction: column; gap: 12px; color: var(--ink); }
+  .carte__img { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: #17120D; }
+  .carte__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .carte:hover .carte__img img { transform: scale(1.03); }
+  .carte__lettre { margin-top: 10px; font-size: 13px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); }
+  .carte__titre { font-size: 34px; line-height: 1.15; }
+  .carte__titre em { color: var(--accent); }
+  .carte__texte { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 52ch; }
+  .carte__btn { margin-top: 8px; align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 12px 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 500; font-size: 16px; transition: background-color .35s var(--ease), gap .35s var(--ease); }
+  .carte__btn svg { width: 28px; height: 28px; transition: transform .45s var(--ease); }
+  .carte:hover .carte__btn { background: var(--accent-dark); gap: 16px; }
+  .carte:hover .carte__btn svg { transform: rotate(-45deg); }
+  .choix__note { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; max-width: 80ch; }
+  @media (max-width: 999px) {
+    .choix { padding-top: 40px; padding-bottom: 72px; }
+    .choix__tete h1 { font-size: 38px; }
+    .choix__grille { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 36px; }
+    .carte__titre { font-size: 28px; }
+  }
+</style>

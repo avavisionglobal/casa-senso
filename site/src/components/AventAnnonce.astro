@@ -1,0 +1,198 @@
+---
+// Calendrier de l'Avent 2026 (26.11.2026) : annonce sur tout le site.
+// 1. Bandeau olive au-dessus de l'en-tête (texte selon la date), masqué sur /avent. Depuis le 27.11.2026, seul accès
+//    au calendrier hors fenêtre surgissante (l'onglet du menu est retiré, demande de Diego) ; cadeau dessiné à la main en SVG.
+// 2. Fenêtre surgissante : depuis le 30.11.2026, la maison du modèle de Laetitia (recadrage 4:5 du rendu Higgsfield 4K de /avent,
+//    lot outputs/batches/CASA-AVENT-MAISON-LAETITIA-20261130 ; avant : lot CASA-AVENT-POPUP-20261126, A1)
+//    avec une neige légère animée en CSS. Une fois, 4 s après l'arrivée (après l'animation d'entrée), jamais sur /avent ;
+//    fermée ou suivie, elle ne revient pas avant 3 jours.
+// Tout disparaît à partir du 7 janvier 2027. L'onglet « Avent » du menu (avec bonnet) a été retiré le 27.11.2026.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+const surAvent = path === '/avent' || path.startsWith('/avent-');
+---
+{!surAvent && (
+  <div class="avent-bandeau" data-avent-bandeau hidden>
+    <a href="/avent" class="avent-bandeau__lien">
+      <svg class="avent-cadeau" viewBox="0 0 48 48" aria-hidden="true">
+        <g class="avent-cadeau__boite">
+          <path class="face face--g" d="M7.5 20.9 L23 25.6 L23 42.5 C17.8 40.8 12.6 38.9 7.5 37 Z" />
+          <path class="face face--d" d="M23 25.6 L40.5 20.9 L40.5 37 C34.7 38.8 28.8 40.7 23 42.5 Z" />
+          <path class="ruban" d="M12.97 22.6 L16.03 23.5 L16.03 40 L12.97 38.9 Z M30.94 23.5 L34.06 22.6 L34.06 39 L30.94 40 Z" />
+          <path class="trait" d="M7.5 20.9 C7.4 26.3 7.6 31.6 7.5 37 C12.6 38.9 17.8 40.8 23 42.5 C28.8 40.7 34.7 38.8 40.5 37 C40.6 31.6 40.4 26.3 40.5 20.9 M23 25.6 C23.1 31.2 22.9 36.9 23 42.5" />
+        </g>
+        <g class="avent-cadeau__couvercle">
+          <path class="face face--haut" d="M6 17 L25 12.5 L42 17 L23 22 Z" />
+          <path class="face face--g" d="M6 17 L23 22 L23 25.5 L6 20.5 Z" />
+          <path class="face face--d" d="M23 22 L42 17 L42 20.5 L23 25.5 Z" />
+          <path class="ruban" d="M13.94 15.12 L17.06 14.38 L34.06 19.13 L30.94 19.87 Z M12.97 19.05 L31.97 14.3 L35.03 15.2 L16.03 19.95 Z M12.97 19.05 L16.03 19.95 L16.03 23.5 L12.97 22.6 Z M30.94 19.87 L34.06 19.13 L34.06 22.6 L30.94 23.5 Z" />
+          <path class="trait" d="M6 17 C12.3 15.4 18.7 14 25 12.5 C30.7 14 36.3 15.5 42 17 C35.7 18.7 29.3 20.3 23 22 C17.3 20.4 11.7 18.6 6 17 Z M6 17 L6 20.5 C11.7 22.2 17.3 23.9 23 25.5 C29.3 23.8 35.7 22.2 42 20.5 L42 17 M23 22 L23 25.5" />
+          <g class="avent-cadeau__noeud">
+            <path class="ruban" d="M23.3 18 C22.3 20.4 20.6 22.3 18.4 23.5 L19.9 24.3 L19.5 23 C21.4 21.9 23 20.2 24.3 18.3 Z M24.7 18 C25.9 20.1 27.6 21.7 29.9 22.6 L28.5 23.5 L28.8 22.2 C26.8 21.3 25.1 19.9 23.8 18.4 Z" />
+            <path class="ruban" d="M24 17.2 C20 15.8 15.5 10.5 17.8 8.4 C20 6.6 23.4 11.5 24 17.2 Z" />
+            <path class="ruban" d="M24 17.2 C25.6 11.2 29.8 6.8 32 8.6 C34.1 10.5 28.8 15.6 24 17.2 Z" />
+            <path class="pli" d="M23.6 16.4 C22 13.2 20.2 10.8 18.9 9.5 M24.4 16.4 C26 12.9 28.6 10.4 30.7 9.3" />
+            <ellipse class="ruban" cx="24" cy="17.3" rx="2.1" ry="1.6" />
+          </g>
+        </g>
+      </svg>
+      <span class="avent-bandeau__titre">La Maison de l’Avent</span>
+      <span class="avent-bandeau__sep" aria-hidden="true"></span>
+      <span class="avent-bandeau__texte" data-avent-texte>une fenêtre s’ouvre chaque matin, du 1er au 24 décembre</span>
+      <span class="avent-bandeau__cta">Découvrir <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+)}
+
+{!surAvent && (
+  <div class="avent-pop" data-avent-pop hidden>
+    <div class="avent-pop__voile" data-avent-fermer></div>
+    <div class="avent-pop__carte" role="dialog" aria-modal="true" aria-labelledby="avent-pop-titre">
+      <button class="avent-pop__fermer" type="button" aria-label="Fermer" data-avent-fermer>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </button>
+      <figure class="avent-pop__img">
+        <img src="/avent/annonce-maison.jpg" alt="La Maison de l’Avent : un calendrier en forme de maison de maître crème au toit enneigé, 24 petites portes kraft, posé sur une table de fête aux bougies" width="960" height="1200" decoding="async" />
+        <span class="avent-pop__neige" aria-hidden="true"></span>
+        <span class="avent-pop__neige avent-pop__neige--loin" aria-hidden="true"></span>
+      </figure>
+      <div class="avent-pop__texte">
+        <p class="mention">Calendrier de l’Avent · 2026</p>
+        <h2 id="avent-pop-titre" class="titre-serif">La Maison de l’<em>Avent</em></h2>
+        <p data-avent-pop-texte>Vingt-quatre fenêtres sur les fêtes : du 1<sup>er</sup> au 24 décembre, Laetitia en ouvre une chaque matin, sur une table, un sapin ou un buffet de fête.</p>
+        <a class="btn-outline" href="/avent" data-avent-suivre>
+          <svg class="btn-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.25" stroke-width="1.5"></circle><path d="M8.5 14h10.5M14.5 9.5 19 14l-4.5 4.5" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span>Découvrir le calendrier</span>
+        </a>
+        <button class="avent-pop__plus-tard" type="button" data-avent-fermer>Plus tard</button>
+      </div>
+    </div>
+  </div>
+)}
+
+<script is:inline>
+  (function () {
+    var now = new Date(), debut = new Date(2026, 11, 1), fin = new Date(2027, 0, 7);
+    if (now >= fin) return;
+    var enDecembre = now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() <= 24;
+    var jour = now < debut ? 0 : (enDecembre ? now.getDate() : 24);
+
+    var b = document.querySelector('[data-avent-bandeau]');
+    if (b) {
+      var t = b.querySelector('[data-avent-texte]');
+      t.textContent = jour === 0 ? 'première fenêtre le 1er décembre'
+        : enDecembre ? 'la fenêtre du ' + jour + ' décembre est ouverte'
+        : 'les 24 fenêtres sont ouvertes';
+      b.hidden = false;
+    }
+
+    var pop = document.querySelector('[data-avent-pop]');
+    if (!pop) return;
+    var KEY = 'cs-avent-pop';
+    /* ?annonce=1 : force l'affichage (contrôle), sans tenir compte des 3 jours */
+    var force = /[?&]annonce=1\b/.test(location.search);
+    try { if (!force && Date.now() - (+localStorage.getItem(KEY) || 0) < 3 * 864e5) return; } catch (e) {}
+    var memoriser = function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+    if (jour > 0) {
+      pop.querySelector('[data-avent-pop-texte]').textContent = enDecembre
+        ? 'Aujourd’hui, la fenêtre du ' + jour + ' décembre est ouverte : une table, un sapin ou un buffet de fête imaginé par Laetitia.'
+        : 'Les 24 fenêtres sont ouvertes : tables, sapins et buffets de fête, à revoir jusqu’à l’Épiphanie.';
+    }
+    var dernierFocus = null;
+    function ouvrir() {
+      var h = document.documentElement.classList;
+      if (h.contains('intro') || h.contains('menu-open') || h.contains('av-lock')) { setTimeout(ouvrir, 1200); return; }
+      dernierFocus = document.activeElement;
+      pop.hidden = false;
+      requestAnimationFrame(function () { pop.classList.add('is-open'); });
+      pop.querySelector('.avent-pop__fermer').focus({ preventScroll: true });
+    }
+    function fermer() {
+      memoriser();
+      pop.classList.remove('is-open');
+      setTimeout(function () { pop.hidden = true; }, 350);
+      if (dernierFocus && dernierFocus.focus) dernierFocus.focus({ preventScroll: true });
+    }
+    pop.addEventListener('click', function (e) { if (e.target.closest('[data-avent-fermer]')) fermer(); });
+    pop.querySelector('[data-avent-suivre]').addEventListener('click', memoriser);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) fermer(); });
+    setTimeout(ouvrir, force ? 1200 : 4000);
+  })();
+</script>
+
+<style is:global>
+  /* ---------- bandeau ---------- */
+  .avent-bandeau { background: var(--olive); color: #F3EDE3; }
+  .avent-bandeau[hidden] { display: none; }
+  .avent-bandeau__lien { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding: 8px var(--gutter);
+    font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: .06em; text-align: center; }
+  .avent-bandeau__titre { font-family: var(--serif); font-style: italic; font-size: 16px; letter-spacing: 0; color: #FAF7F0; white-space: nowrap; }
+  .avent-bandeau__sep { width: 18px; height: 1px; background: rgba(243, 237, 227, .5); }
+  /* Cadeau dessiné : trait crème, ruban sable ; le couvercle se soulève au survol */
+  .avent-cadeau { width: 30px; height: 30px; flex-shrink: 0; margin-top: -4px; overflow: visible; }
+  .avent-cadeau path, .avent-cadeau ellipse { vector-effect: non-scaling-stroke; }
+  .avent-cadeau .trait { fill: none; stroke: #F3EDE3; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .avent-cadeau .face { stroke: none; }
+  .avent-cadeau .face--haut { fill: rgba(243, 237, 227, .16); }
+  .avent-cadeau .face--g { fill: rgba(243, 237, 227, .07); }
+  .avent-cadeau .face--d { fill: rgba(20, 22, 15, .18); }
+  .avent-cadeau .ruban { fill: #D9BC86; stroke: #F3EDE3; stroke-width: .8; stroke-linejoin: round; }
+  .avent-cadeau .pli { fill: none; stroke: #8E7344; stroke-width: .8; stroke-linecap: round; }
+  .avent-cadeau__couvercle { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s var(--ease); }
+  .avent-cadeau__noeud { transform-box: fill-box; transform-origin: 50% 90%; transition: transform .6s var(--ease); }
+  .avent-bandeau__lien:hover .avent-cadeau__couvercle { transform: translateY(-2.5px) rotate(-4deg); }
+  .avent-bandeau__lien:hover .avent-cadeau__noeud { transform: rotate(7deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .avent-cadeau__couvercle { animation: avent-couvercle 1.4s var(--ease) 1.2s both; }
+  }
+  @keyframes avent-couvercle { 0%, 100% { transform: none; } 35% { transform: translateY(-3px) rotate(-5deg); } 60% { transform: translateY(-1px) rotate(2deg); } }
+  .avent-bandeau__cta { position: relative; white-space: nowrap; color: #E9D9B4; }
+  .avent-bandeau__cta::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform-origin: left; transition: transform .45s var(--ease); }
+  .avent-bandeau__lien:hover .avent-bandeau__cta::after { transform: scaleX(.4); }
+
+  /* ---------- fenêtre surgissante ---------- */
+  .avent-pop { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 24px; }
+  .avent-pop[hidden] { display: none; }
+  .avent-pop__voile { position: absolute; inset: 0; background: rgba(30, 26, 23, .55); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); opacity: 0; transition: opacity .4s var(--ease); }
+  .avent-pop__carte { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); width: min(900px, 100%); max-height: calc(100dvh - 48px);
+    background: var(--paper); color: var(--ink); border-radius: calc(var(--radius) + 8px); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .3);
+    opacity: 0; transform: translateY(24px) scale(.98); transition: opacity .45s var(--ease), transform .6s var(--ease); }
+  .avent-pop.is-open .avent-pop__voile { opacity: 1; }
+  .avent-pop.is-open .avent-pop__carte { opacity: 1; transform: none; }
+  .avent-pop__img { margin: 0; position: relative; aspect-ratio: 4 / 5; background: var(--olive); overflow: hidden; }
+  .avent-pop__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* neige : deux couches de flocons qui tombent lentement */
+  .avent-pop__neige { position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, .9) 1.4px, transparent 2px), radial-gradient(circle, rgba(255, 255, 255, .7) 1px, transparent 1.6px);
+    background-size: 90px 110px, 140px 150px; animation: avent-neige 50s linear infinite; }
+  .avent-pop__neige--loin { opacity: .55; background-size: 60px 80px, 110px 90px; animation-name: avent-neige-loin; animation-duration: 40s; }
+  @keyframes avent-neige { from { background-position: 10px 0, 60px 0; } to { background-position: 10px 1650px, 60px 1650px; } }
+  @keyframes avent-neige-loin { from { background-position: 30px 0, 5px 0; } to { background-position: 30px 720px, 5px 720px; } }
+  .avent-pop__texte { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; padding: 48px 48px 40px; }
+  .avent-pop__texte .mention { font-size: 12px; }
+  .avent-pop__texte h2 { font-size: 42px; line-height: 1.1; }
+  .avent-pop__texte p:not(.mention) { font-size: 17px; line-height: 1.65; color: #3b342e; }
+  .avent-pop__texte sup { font-size: .65em; }
+  .avent-pop__texte .btn-outline { margin-top: 10px; }
+  .avent-pop__plus-tard { border: 0; background: none; padding: 4px 0; font-size: 14px; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .avent-pop__plus-tard:hover { color: var(--ink); }
+  .avent-pop__fermer { position: absolute; top: 14px; right: 14px; z-index: 2; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(250, 247, 240, .94); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+  .avent-pop__fermer svg { width: 18px; height: 18px; }
+  @media (max-width: 760px) {
+    .avent-bandeau__lien { font-size: 12px; gap: 8px; padding: 8px 20px; letter-spacing: .03em; }
+    .avent-bandeau__sep, .avent-bandeau__texte { display: none; }
+    .avent-bandeau__titre { font-size: 15px; }
+    .avent-cadeau { width: 26px; height: 26px; }
+    .avent-pop { padding: 0; place-items: end center; }
+    .avent-pop__carte { grid-template-columns: 1fr; max-height: 92dvh; overflow: auto; border-radius: 22px 22px 0 0; }
+    .avent-pop__img { aspect-ratio: 5 / 4; }
+    .avent-pop__img img { object-position: center 22%; }
+    .avent-pop__texte { padding: 26px 22px 30px; gap: 14px; }
+    .avent-pop__texte h2 { font-size: 32px; }
+    .avent-pop__texte .btn-outline { width: 100%; justify-content: center; }
+    .avent-pop__plus-tard { align-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avent-pop__carte, .avent-pop__voile { transition: none; }
+    .avent-pop__neige { animation: none; }
+  }
+</style>

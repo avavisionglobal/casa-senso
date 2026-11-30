@@ -32,12 +32,29 @@
     ['Le soir du 24', 'Le salon dans sa lumière du réveillon, prêt à accueillir tout le monde.'],
     ['La planche surprise', 'La dernière case : une pièce entière, pensée pour les fêtes.'],
   ];
-  const DAYS = T.map(([titre, texte], i) => ({
-    n: i + 1, titre, texte,
-    img: 'assets/p' + String((i % 16) + 1).padStart(2, '0') + '.jpg',
-    post: INSTA, // à remplacer par l'adresse du post du jour
-    date: new Date(2026, 11, i + 1),
-  }));
+  /* Jours déjà montés avec les photos du shooting (retouchées le 25.11.2026).
+     Titres et textes provisoires, en attendant ceux de Laetitia. [titre, texte, nombre de photos] */
+  const REELS = {
+    1: ['La table de la luge', 'Une vieille luge en bois en guise de chemin de table, de la verdure givrée et une vaisselle alpine sur un lin vert sapin.', 5],
+    2: ['Terracotta et noir', 'Des sets couleur terre cuite sur un lin anthracite, des serviettes nouées en nœud et des fleurs couleur sable.', 6],
+    3: ['Le sapin aux poinsettias dorés', 'Un sapin en pot habillé de poinsettias dorés et de boules champagne, des paquets kraft et une lanterne à son pied.', 4],
+    4: ['All you need is Christmas', 'Un lin rouge, des serviettes imprimées, une guirlande de sapin givré au centre et un casse-noisettes qui veille sur la table.', 3],
+    5: ['Lilas et pêche', 'Un satin doré qui ondule, des sets lilas et bleu gris, des fleurs couleur pêche et des boules rose poudré. Tout en douceur.', 5],
+    6: ['Le buffet aux sapins de papier', 'Des sapins en papier plissé, des lettres « Noël », des bougies et une guirlande de sapin sur le buffet ; au mur, deux vitrines éclairées.', 4],
+    7: ['Rotin et bois', 'Un lin chocolat, des sets en rotin, des rennes en bois, des fleurs séchées et la lumière des photophores.', 5],
+  };
+  const DAYS = T.map(([titre, texte], i) => {
+    const n = i + 1, r = REELS[n], k = String(n).padStart(2, '0');
+    const photos = r ? Array.from({ length: r[2] }, (_, j) => 'assets/jours/j' + k + '-' + (j + 1) + '.jpg')
+      : ['assets/p' + String((i % 16) + 1).padStart(2, '0') + '.jpg'];
+    return {
+      n, titre: r ? r[0] : titre, texte: r ? r[1] : texte, reel: !!r,
+      photos, img: photos[0],
+      vignettes: r ? photos.map(p => p.replace('.jpg', '-t.jpg')) : photos,
+      post: INSTA, // à remplacer par l'adresse du post du jour
+      date: new Date(2026, 11, n),
+    };
+  });
 
   const fmtLong = d => d.toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long' });
   const fmtShort = d => d.getDate() + ' déc.';
@@ -61,7 +78,7 @@
   }
   const joursAvantOuverture = () => Math.max(0, Math.ceil((new Date(2026, 11, 1) - new Date()) / 864e5));
   const urlJour = parseInt(new URLSearchParams(location.search).get('jour'), 10);
-  let today = Number.isFinite(urlJour) ? Math.max(0, Math.min(24, urlJour)) : (realDay() || 9);
+  let today = Number.isFinite(urlJour) ? Math.max(0, Math.min(24, urlJour)) : (realDay() || 7);
 
   const KEY = 'casa-avent-vu-' + (document.body.dataset.piste || 'x');
   function readSeen() { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); } }
@@ -73,7 +90,13 @@
 
   /* ---------- fenêtre de lecture ---------- */
   const el = {
-    img: h('img', { alt: '' }),
+    img: h('img', { alt: '', decoding: 'async' }),
+    phPrev: h('button', { class: 'av-ph av-ph--prev', 'data-ph': '-1', 'aria-label': 'Photo précédente' }),
+    phNext: h('button', { class: 'av-ph av-ph--next', 'data-ph': '1', 'aria-label': 'Photo suivante' }),
+    points: h('div', { class: 'av-points', 'aria-hidden': 'true' }),
+    compteur: h('p', { class: 'av-modal__compteur', 'aria-live': 'polite' }),
+    serie: h('div', { class: 'av-modal__serie' }),
+    note: h('p', { class: 'av-modal__note' }),
     num: h('span', { class: 'av-modal__num', 'aria-hidden': 'true' }),
     deco: h('span', { class: 'av-modal__deco', 'aria-hidden': 'true' }, h('i', { class: 'g' }), h('i', { class: 'd' })),
     jour: h('p', { class: 'av-modal__jour' }),
@@ -94,10 +117,10 @@
     h('div', { class: 'av-modal__voile', 'data-close': true }),
     h('article', { class: 'av-modal__carte', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'av-titre' },
       el.fermer,
-      h('figure', { class: 'av-modal__img' }, el.img, el.deco, el.num),
+      h('figure', { class: 'av-modal__img' }, el.img, el.deco),
       h('div', { class: 'av-modal__texte' },
         el.jour, el.titre, el.desc,
-        h('p', { class: 'av-modal__note' }, 'Exemple · thème, texte et image provisoires'),
+        h('div', { class: 'av-modal__defile' }, el.phPrev, el.compteur, el.phNext), el.serie, el.note,
         h('div', { class: 'av-modal__actions' }, el.post,
           h('button', { class: 'av-btn av-btn--ligne', 'data-share': true }, 'Partager ce jour')),
         h('a', { class: 'av-modal__rdv', href: '/contact' }, 'Cette ambiance chez vous ? Parlons de votre projet →'),
@@ -105,7 +128,31 @@
         h('p', { class: 'av-modal__frise-titre' }, 'Toutes les planches'),
         el.frise)));
   document.body.appendChild(modal);
-  let current = 0, lastFocus = null, suite = false;
+  let current = 0, lastFocus = null, suite = false, photo = 0;
+
+  /* série de photos du jour (carrousel) */
+  function montrerPhoto(k) {
+    const d = DAYS[current - 1], nb = d.photos.length;
+    photo = Math.max(0, Math.min(nb - 1, k));
+    const src = d.photos[photo];
+    if (!el.img.src.endsWith(src)) {
+      el.img.classList.add('change');
+      const tmp = new Image();
+      tmp.onload = tmp.onerror = () => { el.img.src = src; el.img.classList.remove('change'); };
+      tmp.src = src;
+    }
+    el.img.alt = 'Jour ' + d.n + ', photo ' + (photo + 1) + ' sur ' + nb + ' : ' + d.titre;
+    modal.toggleAttribute('data-serie', nb > 1);
+    el.compteur.textContent = nb > 1 ? 'Photo ' + (photo + 1) + ' sur ' + nb : '';
+    el.phPrev.disabled = photo === 0; el.phNext.disabled = photo === nb - 1;
+    el.points.replaceChildren(...d.photos.map((_, i) => h('i', { class: i === photo ? 'on' : null })));
+    if (el.serie.dataset.jour !== String(d.n)) {
+      el.serie.dataset.jour = d.n;
+      el.serie.replaceChildren(...(nb > 1 ? d.vignettes.map((v, i) => h('button', { 'data-photo': i, style: 'background-image:url(' + v + ')', 'aria-label': 'Photo ' + (i + 1) + ' sur ' + nb })) : []));
+    }
+    [...el.serie.children].forEach((b, i) => b.toggleAttribute('aria-current', i === photo));
+    d.photos.forEach((p, i) => { if (i !== photo) new Image().src = p; });
+  }
 
   function cibleSuivante() {
     if (suite) { const k = nonVus(); if (k.length) return k[0]; }
@@ -115,8 +162,9 @@
     const d = DAYS[n - 1];
     const premiere = !seen.has(n);
     current = n;
-    el.img.src = d.img;
-    el.img.alt = 'Planche du jour ' + n + ' : ' + d.titre;
+    el.img.src = d.photos[0];
+    montrerPhoto(fill.photo || 0); fill.photo = 0;
+    el.note.textContent = d.reel ? 'Photos du shooting · titre et texte provisoires' : 'Exemple · thème, texte et image provisoires';
     el.num.textContent = String(n).padStart(2, '0');
     el.jour.textContent = 'Jour ' + n + ' · ' + fmtLong(d.date);
     el.titre.textContent = d.titre;
@@ -145,6 +193,7 @@
     if (n > today) return locked(n);
     suite = !!(opts && opts.suite);
     if (modal.hasAttribute('hidden')) lastFocus = document.activeElement;
+    fill.photo = (opts && opts.photo) || 0;
     fill(n);
     modal.removeAttribute('hidden');
     requestAnimationFrame(() => modal.classList.add('is-open'));
@@ -171,12 +220,30 @@
     else if (e.target.closest('[data-prev]')) step(-1);
     else if (e.target.closest('[data-next]')) step(1);
     else if (e.target.closest('[data-share]')) share(current);
+    else if (e.target.closest('[data-ph]')) montrerPhoto(photo + +e.target.closest('[data-ph]').dataset.ph);
+    else if (e.target.closest('[data-photo]')) montrerPhoto(+e.target.closest('[data-photo]').dataset.photo);
   });
   document.addEventListener('keydown', e => {
     if (modal.hasAttribute('hidden')) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') step(-1);
-    if (e.key === 'ArrowRight') step(1);
+    const serie = DAYS[current - 1] && DAYS[current - 1].photos.length > 1;
+    if (e.key === 'ArrowLeft') serie ? montrerPhoto(photo - 1) : step(-1);
+    if (e.key === 'ArrowRight') serie ? montrerPhoto(photo + 1) : step(1);
+  });
+  /* sur la photo, le balayage fait défiler la série ; ailleurs, il change de jour */
+  const fig = modal.querySelector('.av-modal__img');
+  fig.addEventListener('click', e => {
+    if (DAYS[current - 1].photos.length < 2) return;
+    const r = fig.getBoundingClientRect();
+    montrerPhoto(photo + (e.clientX - r.left > r.width / 2 ? 1 : -1));
+  });
+  let fx = null;
+  fig.addEventListener('touchstart', e => { fx = e.touches[0].clientX; }, { passive: true });
+  fig.addEventListener('touchend', e => {
+    if (fx === null || DAYS[current - 1].photos.length < 2) return;
+    const dx = e.changedTouches[0].clientX - fx; fx = null;
+    if (Math.abs(dx) > 40) montrerPhoto(photo + (dx < 0 ? 1 : -1));
+    e.stopPropagation(); sx = null;
   });
   let sx = null; // balayage sur mobile
   modal.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
@@ -218,7 +285,7 @@
       h('button', { 'data-d': '-1', 'aria-label': 'Jour précédent' }, '‹'), simB,
       h('button', { 'data-d': '1', 'aria-label': 'Jour suivant' }, '›'),
       h('span', { class: 'av-sim__vite' },
-        h('button', { 'data-set': '0' }, '30 nov.'), h('button', { 'data-set': '9' }, '9 déc.'), h('button', { 'data-set': '24' }, '24 déc.')),
+        h('button', { 'data-set': '0' }, '30 nov.'), h('button', { 'data-set': '7' }, '7 déc.'), h('button', { 'data-set': '9' }, '9 déc.'), h('button', { 'data-set': '24' }, '24 déc.')),
       h('button', { 'data-reset': true, title: 'Oublier les planches déjà vues' }, 'Remettre à neuf'),
       h('a', { href: 'index.html' }, 'Les 2 options')));
   document.body.appendChild(sim);

@@ -5,6 +5,7 @@ import '@fontsource-variable/lora/wght-italic.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import AventAnnonce from '../components/AventAnnonce.astro';
 import { site } from '../data/site';
 import logoSvg from '../assets/logo.svg?raw';
 import { Image } from 'astro:assets';
@@ -12,8 +13,8 @@ import introCuisine from '../assets/images/accueil/hero-cannes-cuisine.jpg';
 import introChambre from '../assets/images/accueil/hero-cannes-chambre.jpg';
 import introSalon from '../assets/images/accueil/hero-cannes-salon.jpg';
 
-interface Props { title: string; description?: string; ogTitle?: string }
-const { title, description, ogTitle } = Astro.props;
+interface Props { title: string; description?: string; ogTitle?: string; ogImage?: string }
+const { title, description, ogTitle, ogImage = '/og-image.jpg' } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/?index$/, '').replace(/\/$/, '');
 const canonical = site.url + path;
 // Tant que le domaine n'est pas basculé sur ce site, l'aperçu reste hors index.
@@ -42,7 +43,7 @@ const ld = [
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={ogTitle ?? title} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:image" content={`${site.url}/og-image.jpg`} />
+    <meta property="og:image" content={`${site.url}${ogImage}`} />
     <meta property="og:image:width" content="1500" />
     <meta property="og:image:height" content="1000" />
     <meta property="og:url" content={canonical} />
@@ -54,6 +55,11 @@ const ld = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // 27.11.2026 : habillage de Noël (accueil) jusqu'au 6 janvier 2027 inclus ; « ?noel=0 » / « ?noel=1 » pour comparer.
+      (function () {
+        var q = location.search.match(/[?&]noel=([01])/);
+        if (q ? q[1] === '1' : new Date() < new Date(2027, 0, 7)) document.documentElement.classList.add('noel');
+      })();
       // Animation d'entrée : une fois par visite (onglet), jamais si « réduire les animations ».
       // « ?intro » dans l'adresse la rejoue (aperçu).
       try {
@@ -83,6 +89,7 @@ const ld = [
       </div>
     </div>
     <a class="skip-link" href="#contenu">Passer au contenu principal</a>
+    <AventAnnonce />
     <Header />
     <main id="contenu">
       <slot />

@@ -1,0 +1,357 @@
+---
+// Calendrier de l'Avent 2026 · « La maison sur la table » (28.11.2026), choisie par Diego après comparaison avec la maison de Noël au Père Noël
+// (celle-ci reste en ligne sur /avent-pere-noel). Un calendrier en forme de maison posé sur une table de fête, 24 petites portes kraft (modèle choisi par Laetitia le 30.11.2026, lot CASA-AVENT-MAISON-LAETITIA-20261130) :
+// rendus Higgsfield (GPT Image 2.6, 4K) dans public/avent/table, photos retouchées des 24 jours dans l'ordre du feed Instagram.
+// Logique : public/avent/table/maison.js. Maquette et fiche de lot : outputs/batches/CASA-AVENT-TABLE24-20261127.
+// Date : le vrai jour (heure de Zurich) ; ?jour=N pour essayer une autre date (la barre de démo apparaît alors).
+import Base from '../layouts/Base.astro';
+import BandeOlive from '../components/BandeOlive.astro';
+---
+<Base
+  title="La Maison de l’Avent · calendrier de l’Avent 2026 | Casa Senso"
+  description="La Maison de l’Avent de Casa Senso : du 1er au 24 décembre, une petite porte s’ouvre chaque matin sur une table, un sapin ou un buffet de fête imaginé par Laetitia, décoratrice d’intérieur à Neuchâtel."
+  ogImage="/avent/og-maison-avent.jpg"
+>
+  <div class="avt avent-t">
+    <header class="tete conteneur">
+      <div class="tete__titre" data-stagger="110">
+        <p class="mention">Le calendrier de l’Avent de Casa Senso · 1<sup>er</sup> – 24 décembre 2026</p>
+        <h1 class="titre-serif">La Maison de l’<em>Avent</em></h1>
+      </div>
+      <div class="tete__jour" id="bandeau" aria-live="polite">
+        <div class="tete__jour-texte">
+          <p class="quand" id="b-quand"></p>
+          <p class="titre" id="b-titre"></p>
+        </div>
+        <button class="bouton" id="b-bouton"></button>
+        <a class="bouton" id="b-lien" href="https://www.instagram.com/casa_senso.ch" hidden>Suivre sur Instagram</a>
+      </div>
+    </header>
+
+    <section class="conteneur cadre-scene" aria-label="La maison et ses 24 portes">
+      <div class="stage intro" id="stage">
+        <div class="tilt" id="tilt">
+          <div class="camera" id="camera">
+            <img id="fond" alt="Un calendrier de l’Avent en forme de maison de maître crème au toit enneigé, 24 petites portes kraft numérotées, posé au milieu d’une table de fête en lin blanc, aux bougies">
+            <div class="voile"></div>
+          </div>
+        </div>
+        <canvas id="poussiere" aria-hidden="true"></canvas>
+        <button class="passer" id="passer">Passer</button>
+      </div>
+      <p class="consigne">Une porte s’ouvre chaque matin, du 1<sup>er</sup> au 24 décembre. Touchez celle du jour.</p>
+    </section>
+
+    <section class="apropos conteneur" aria-labelledby="t-apropos">
+      <h2 id="t-apropos" class="titre-serif">Mon calendrier de l’<em>Avent</em></h2>
+      <div class="apropos__texte">
+        <p class="apropos__accroche">Une porte chaque matin. Une décoration de fête derrière chacune.</p>
+        <p>Du 1<sup>er</sup> au 24 décembre, j’ouvre pour vous une porte de la maison chaque matin. Derrière, une table, un sapin ou un buffet que j’ai imaginé et décoré, avec quelques mots sur mes choix pour vous en inspirer chez vous.</p>
+        <p>Les portes déjà ouvertes le restent jusqu’à Noël, et chaque décoration est publiée le même matin sur Instagram.</p>
+        <a class="apropos__lien" href="https://www.instagram.com/casa_senso.ch" target="_blank" rel="noopener">Suivez mes décorations sur Instagram <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="avt" id="avt-couche">
+<div class="demo" id="demo" aria-label="Date simulée" hidden><span>Démo</span>
+  <button data-d="0" aria-pressed="false">30 nov.</button>
+  <button data-d="1" aria-pressed="false">1er</button>
+  <button data-d="6" aria-pressed="true">6 déc.</button>
+  <button data-d="12" aria-pressed="false">12 déc.</button>
+  <button data-d="24" aria-pressed="false">24 déc.</button>
+  <button class="rejouer" id="rejouer">Rejouer l’arrivée</button>
+</div>
+<div class="modal" id="modal" hidden>
+  <article class="carte" role="dialog" aria-modal="true" aria-labelledby="m-titre">
+    <button class="fermer" id="m-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="carte__media">
+      <div class="carte__photo" id="m-photo"></div>
+      <div class="defile" id="m-defile">
+        <button class="fl" id="m-prec" aria-label="Photo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <div class="vignettes" id="m-vignettes"></div>
+        <button class="fl" id="m-suiv" aria-label="Photo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="compte" id="m-compte" aria-live="polite"></p>
+    </div>
+    <div class="carte__texte">
+      <img class="carte__logo" src="/avent/logo-casa-senso.svg" alt="Casa Senso" width="132" height="16">
+      <p class="mention" id="m-quand"></p>
+      <h2 id="m-titre"></h2>
+      <p class="texte" id="m-texte"></p>
+      <div class="actions">
+        <a class="cta" id="m-cta" href="/contact#formulaire"><span>Parler de mon projet</span><svg class="cta__fleche" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="17" cy="17" r="16"/><path d="M11 17h12M18 12l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="insta" id="m-insta" href="https://www.instagram.com/casa_senso.ch" target="_blank" rel="noopener" aria-label="Voir la fenêtre sur Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg><span>Instagram</span></a>
+      </div>
+      <div class="partage">
+        <p class="mention">Partager cette fenêtre</p>
+        <div class="partage__liens">
+          <button type="button" id="p-natif" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager</button>
+          <a id="p-whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.2 9.3c.2 2.4 2.1 4.6 4.6 5.3l1.1-1.1-1.6-.9-.7.6c-.9-.4-1.7-1.2-2.1-2.1l.6-.7-.9-1.6z"/></svg>WhatsApp</a>
+          <a id="p-facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3.5h-2.2A3.3 3.3 0 0 0 9.5 6.8V10H7v3.3h2.5V21h3.3v-7.7h2.6l.6-3.3h-3.2V7.3c0-.6.4-1 1-1H15z"/></svg>Facebook</a>
+          <a id="p-pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.6 20.6l1.9-8M11 14.5c.5.8 1.3 1.2 2.3 1.2 2.2 0 3.6-2 3.6-4.4 0-2.6-2.1-4.4-4.8-4.4-3 0-5 2.1-5 4.6 0 1.1.4 2 1.1 2.5"/></svg>Pinterest</a>
+          <button type="button" id="p-copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copier le lien</button>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+<p class="toast" id="toast" hidden></p>
+    </div>
+  </div>
+
+  <BandeOlive
+    phrase="Une table vous donne <em>envie</em> ? Laetitia imagine la vôtre pour les fêtes."
+    lien={{ href: 'https://www.instagram.com/casa_senso.ch/', label: 'Suivre @casa_senso.ch' }}
+  />
+
+  <script is:inline src="/avent/table/maison.js" defer></script>
+</Base>
+
+<style is:global>
+/* La maison sur la table : styles de la maquette (v6), tous rangés sous .avt pour ne pas toucher au reste du site. */
+.avt {
+  --nuit: #17120D; --nuit-2: #211A13; --creme: #F4EDE0; --creme-2: #CFC2AC;
+  --laiton: #C9A45C; --laiton-2: #E3C68A; --terre: #9A5636; --ligne: rgba(201, 164, 92, .28);
+  
+  --ease: cubic-bezier(.22, 1, .36, 1); --doux: cubic-bezier(.45, 0, .15, 1);
+  
+}
+.avt a { color: inherit; }
+.avt :focus-visible { outline: 2px solid var(--laiton); outline-offset: 3px; }
+.avt .conteneur { max-width: 1320px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.avt .mention { margin: 0; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--laiton); }
+.avt h1 { margin: 10px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 76px); line-height: 1; text-wrap: balance; }
+.avt .sous { margin: 12px 0 0; font-family: var(--serif); font-style: italic; color: var(--creme-2); font-size: clamp(18px, 2vw, 22px); }
+.avt .tete__texte { margin: 0; color: var(--creme-2); text-wrap: pretty; }
+.avt .filet { grid-column: 1 / -1; height: 1px; border: 0; margin: 6px 0 0; background: linear-gradient(90deg, var(--laiton), rgba(201, 164, 92, .15)); }
+.avt .cadre-scene { padding-bottom: 18px; }
+.avt .stage { position: relative; width: min(100%, calc(88vh * 1.7856)); aspect-ratio: 4096 / 2294; margin: 0 auto; overflow: hidden; border-radius: 6px; background: #0b0805; box-shadow: 0 40px 90px rgba(0, 0, 0, .55); container-type: inline-size; touch-action: manipulation; }
+.avt .stage.portrait { width: 100%; aspect-ratio: 2336 / 3504; }
+.avt .tilt { position: absolute; inset: 0; transition: transform 1.2s var(--ease); }
+.avt .camera { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 2.8s var(--doux); backface-visibility: hidden; }
+.avt .stage.bouge .camera { will-change: transform; }
+.avt .stage.bouge .ampoule.on, .avt .stage.bouge .flamme.on, .avt .stage.bouge .num.auj { animation-play-state: paused; }
+.avt .camera > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.avt .voile { position: absolute; inset: 0; z-index: 2; background: #070504; opacity: .9; pointer-events: none; transition: opacity 2.2s ease; }
+.avt .stage.bougies .voile { opacity: .74; }
+.avt .stage.lumiere .voile { opacity: 0; }
+.avt .flamme { position: absolute; z-index: 3; transform: translate(-50%, -50%); aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 220, 160, .26), rgba(255, 180, 90, .05) 34%, rgba(255, 170, 80, 0) 58%); opacity: 0; transition: opacity 1.2s ease; }
+.avt .flamme.grande { width: 5.5%; }
+.avt .flamme.petite { width: 2.4%; }
+.avt .stage.portrait .flamme.grande { width: 12%; }
+.avt .stage.portrait .flamme.petite { width: 5.5%; }
+.avt .flamme.on { opacity: 1; animation: vacille 3.1s infinite ease-in-out; }
+.avt .flamme:nth-of-type(3n).on { animation-duration: 2.4s; animation-delay: -.8s; }
+.avt .flamme:nth-of-type(3n+1).on { animation-duration: 3.7s; animation-delay: -1.9s; }
+@keyframes vacille { 0%, 100% { opacity: .75; transform: translate(-50%, -50%) scale(1); } 30% { opacity: 1; transform: translate(-50%, -53%) scale(1.08); } 55% { opacity: .6; transform: translate(-50%, -49%) scale(.94); } 80% { opacity: .9; } }
+.avt .ampoule { position: absolute; z-index: 5; width: .34%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; background: radial-gradient(circle, #FFF4D6 0 22%, rgba(255, 196, 110, .75) 38%, rgba(255, 170, 80, 0) 70%); opacity: 0; transition: opacity .5s ease; }
+.avt .stage.portrait .ampoule { width: .75%; }
+.avt .ampoule.on { opacity: var(--o, .8); animation: scintille var(--d, 2.4s) var(--r, 0s) infinite ease-in-out; }
+@keyframes scintille { 0%, 100% { opacity: calc(var(--o, .8) * .35); } 50% { opacity: var(--o, .8); } }
+.avt .case { position: absolute; z-index: 4; padding: 0; border: 0; background: none; perspective: 360px; -webkit-tap-highlight-color: transparent; }
+.avt .case:not(.lit) .niche { opacity: 0; }
+.avt .case .niche.photo { background-size: cover; background-position: center; }
+.avt .case .niche::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s; background: linear-gradient(180deg, rgba(20, 12, 6, .32), rgba(255, 200, 140, .06) 35%, rgba(20, 12, 6, .18)); box-shadow: inset 0 0 0 1px rgba(40, 25, 10, .55), inset 0 0 .5cqw rgba(0, 0, 0, .55); }
+.avt .stage.portrait .case .niche::after { box-shadow: inset 0 0 0 1px rgba(40, 25, 10, .55), inset 0 0 1.2cqw rgba(0, 0, 0, .55); }
+.avt .case .niche.photo::after { opacity: 1; }
+.avt .case.ferme .niche, .avt .case.auj:not(.ouvre):not(:hover):not(:focus-visible) .niche { opacity: 0; transition-duration: .3s; }
+.avt .case.ferme .battant, .avt .case.auj:not(.ouvre):not(:hover):not(:focus-visible) .battant { transform: none; }
+.avt .case .niche { position: absolute; inset: 0; transition: opacity 1s ease; background: #2b1c0f no-repeat; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .45), inset 0 0 8px rgba(0, 0, 0, .6); }
+.avt .case .halo { position: absolute; inset: -60% -40%; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, rgba(255, 196, 120, .55), rgba(255, 170, 80, 0) 60%); opacity: 0; transition: opacity 1.4s ease; }
+.avt .stage:not(.lumiere) .case.lit .halo { opacity: .55; }
+.avt .case.eclat .halo { opacity: 1 !important; transition: opacity .25s ease; }
+.avt .battant { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; transition: transform 1.25s var(--ease), opacity 1s ease; opacity: 0; }
+.avt .case.lit .battant { opacity: 1; }
+.avt .battant.g { left: 0; transform-origin: 0 50%; }
+.avt .battant.d { right: 0; transform-origin: 100% 50%; }
+.avt .battant .face, .avt .battant .dos { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.avt .battant .face { background-repeat: no-repeat; }
+.avt .battant .face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)); transition: background 1.25s var(--ease); }
+.avt .battant .dos { transform: rotateY(180deg); background: linear-gradient(100deg, #b89263, #cfae80 45%, #b38c5c), #c19c6c; box-shadow: inset 0 0 0 1px rgba(90, 60, 25, .45), inset 0 0 6px rgba(70, 45, 15, .35); }
+.avt .battant .dos::before { content: ""; position: absolute; inset: 6% 10%; border: 1px dashed rgba(90, 60, 25, .35); border-radius: 2px; }
+.avt .case.porte .battant.g .face { border-top-left-radius: 100% 28%; }
+.avt .case.porte .battant.d .face { border-top-right-radius: 100% 28%; }
+.avt .case.porte .battant.g .dos { border-top-left-radius: 100% 28%; }
+.avt .case.porte .battant.d .dos { border-top-right-radius: 100% 28%; }
+.avt .case:hover .battant .face { filter: brightness(1.08); }
+.avt .case.auj:not(.ouvre):hover .battant.g, .avt .case.auj:not(.ouvre):focus-visible .battant.g { transform: rotateY(-22deg); }
+.avt .case.auj:not(.ouvre):hover .battant.d, .avt .case.auj:not(.ouvre):focus-visible .battant.d { transform: rotateY(22deg); }
+.avt .case.vu .battant.g { transform: rotateY(-78deg); }
+.avt .case.vu .battant.d { transform: rotateY(78deg); }
+.avt .case.ouvre .battant { transition-duration: 1.5s; }
+.avt .case.ouvre .battant.g { transform: rotateY(-108deg); }
+.avt .case.ouvre .battant.d { transform: rotateY(108deg); }
+.avt .case.vu .battant.g .face::after, .avt .case.ouvre .battant.g .face::after { background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0)); }
+.avt .case.refus { animation: refus .5s; }
+@keyframes refus { 20% { transform: translateX(-2px); } 40% { transform: translateX(2px); } 60% { transform: translateX(-1px); } 80% { transform: translateX(1px); } }
+/* chiffres peints sur les portes kraft, comme sur la référence de Laetitia (30.11.2026) : serif crème, légèrement gravé, à gauche du bouton */
+.avt .num { position: absolute; left: 44%; top: 52%; z-index: 2; transform: translate(-50%, -50%) scale(.85); pointer-events: none;
+  font-family: var(--serif); font-weight: 500; line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums; color: #F6EEDF;
+  text-shadow: 0 .04em 0 rgba(70, 45, 15, .55), 0 -.02em 0 rgba(255, 250, 235, .35), 0 0 .35em rgba(60, 38, 12, .25);
+  opacity: 0; transition: opacity .5s ease, transform .6s var(--ease), filter .4s; }
+.avt .stage.paysage .num { font-size: 1.7cqw; }
+.avt .stage.portrait .num { font-size: 3.2cqw; }
+.avt .num.on { opacity: .96; transform: translate(-50%, -50%) scale(1); }
+.avt .num.ferme { filter: brightness(.94); }
+.avt .num.auj { animation: pouls 2.2s infinite; }
+@keyframes pouls { 0%, 100% { color: #F6EEDF; text-shadow: 0 .04em 0 rgba(70, 45, 15, .55), 0 0 0 rgba(255, 214, 140, 0); } 50% { color: #FFF8E8; text-shadow: 0 .04em 0 rgba(70, 45, 15, .55), 0 0 .5em rgba(255, 214, 140, .95); } }
+/* une seule porte par case, charnière à gauche */
+.avt .battant.u { width: 100%; }
+/* portes 21 et 22 : l'arche de la porte d'entrée entame leur coin bas, côté porte */
+.avt .case.arche-g { clip-path: polygon(0 0, 100% 0, 100% 48%, 84% 60%, 66% 77%, 50% 92%, 43% 100%, 0 100%); }
+.avt .case.arche-d { clip-path: polygon(0 0, 100% 0, 100% 100%, 57% 100%, 50% 92%, 34% 77%, 16% 60%, 0 48%); }
+/* chiffres 21 et 22 : au-dessus de l'arc en pierre de la porte d'entrée, qui traverse le bas de ces deux portes */
+.avt .case.arche-g .num { top: 33%; left: 38%; }
+.avt .case.arche-d .num { top: 33%; left: 50%; }
+.avt .etiquette { position: absolute; z-index: 7; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--creme); background: rgba(23, 18, 13, .88); border: 1px solid rgba(201, 164, 92, .6); padding: 4px 9px 2px; border-radius: 999px; opacity: 0; transition: opacity .6s .3s; }
+.avt .etiquette.on { opacity: 1; }
+.avt .stage.focus .etiquette { opacity: 0; }
+.avt .stage.portrait .etiquette { font-size: 8.5px; letter-spacing: .16em; padding: 3px 7px 1px; }
+.avt #poussiere { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
+.avt .passer { position: absolute; right: 12px; bottom: 12px; z-index: 9; border: 1px solid rgba(244, 237, 224, .3); background: rgba(23, 18, 13, .6); color: var(--creme-2); border-radius: 999px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px 4px; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.avt .stage.intro .passer { opacity: 1; pointer-events: auto; }
+.avt .bouton { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 12px 22px 10px; background: var(--terre); color: #FBF6EC; font-size: 15px; font-weight: 500; text-decoration: none; transition: background .3s; }
+.avt .bouton:hover { background: #874a2d; }
+.avt .bouton.clair { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 1px rgba(244, 237, 224, .45); }
+.avt .bouton.clair:hover { background: rgba(244, 237, 224, .08); }
+.avt .pied { padding-block: 56px 96px; color: var(--creme-2); font-size: 14px; }
+.avt [hidden] { display: none !important; }
+.avt .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(8, 6, 4, .78); padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); animation: apparait .5s var(--ease); }
+@keyframes apparait { from { opacity: 0; } }
+.avt .carte { --ink: #1E1A17; --paper: #FAF7F0; --card: #F1EAE0; --muted: #6B625A; --line: #E2D8CA; --accent: #9A5636; --accent-dark: #7E4429;
+  position: relative; width: min(1080px, 100%); max-height: 100%; overflow: auto; overscroll-behavior: contain; color-scheme: light; color: var(--ink); background: var(--paper); border-radius: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); box-shadow: 0 30px 90px rgba(0, 0, 0, .55); animation: monte .6s var(--ease); }
+@keyframes monte { from { transform: translateY(18px) scale(.98); opacity: 0; } }
+.avt .carte :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.avt .carte__media { padding: 20px 0 20px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.avt .carte__photo { position: relative; aspect-ratio: 4 / 5; max-height: calc(100dvh - 210px); border-radius: 12px; overflow: hidden; background: var(--card); }
+.avt .carte__photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: apparait .4s ease; }
+.avt .defile { display: flex; align-items: center; gap: 12px; }
+.avt .vignettes { flex: 1; min-width: 0; display: flex; justify-content: flex-start; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px; }
+.avt .vignettes::-webkit-scrollbar { display: none; }
+.avt .vignette:first-child { margin-left: auto; }
+.avt .vignette:last-child { margin-right: auto; }
+.avt .vignette { flex: none; width: 48px; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--card); opacity: .5; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .3s, outline-color .3s, transform .3s var(--ease); }
+.avt .vignette img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avt .vignette:hover { opacity: .85; transform: translateY(-2px); }
+.avt .vignette[aria-current="true"] { opacity: 1; outline-color: var(--accent); }
+.avt .fl { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; padding: 0; transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+.avt .fl:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.avt .fl svg { width: 18px; height: 18px; }
+.avt .compte { margin: 0; text-align: center; font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.avt .vide { height: 100%; margin: 0; display: grid; place-items: center; text-align: center; padding: 28px; color: var(--muted); font-family: var(--serif); font-style: italic; }
+.avt .carte__texte { padding: 56px 44px 36px; display: flex; flex-direction: column; gap: 16px; justify-content: center; min-width: 0; }
+.avt .carte__texte .mention { font-weight: 500; letter-spacing: .28em; color: var(--muted); }
+.avt .carte__texte h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+.avt .carte__texte h2 em { color: var(--accent); }
+.avt .carte__texte .texte { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.avt .actions { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.avt .cta { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 20px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-size: 15.5px; font-weight: 500; letter-spacing: .01em; white-space: nowrap; box-shadow: 0 8px 18px rgba(154, 86, 54, .22); transition: background-color .35s var(--ease), gap .35s var(--ease); }
+.avt .cta:hover { background: var(--accent-dark); gap: 14px; }
+.avt .cta__fleche { flex: none; width: 30px; height: 30px; transition: transform .45s var(--ease); }
+.avt .cta:hover .cta__fleche { transform: rotate(-45deg); }
+.avt .insta { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 14px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.avt .insta svg { width: 20px; height: 20px; flex: none; }
+.avt .insta:hover { background: var(--ink); color: var(--paper); }
+.avt .carte__logo { display: block; width: 132px; height: auto; margin-bottom: 6px; }
+.avt .partage { margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.avt .partage__liens { display: flex; flex-wrap: wrap; gap: 8px; }
+.avt .partage__liens a, .avt .partage__liens button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.avt .partage__liens a:hover, .avt .partage__liens button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.avt .partage__liens svg { width: 16px; height: 16px; flex: none; }
+.avt .prov { margin: 0; font-size: 12px; color: var(--muted); opacity: .8; }
+.avt .fermer { position: absolute; top: 14px; right: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); display: grid; place-items: center; padding: 0; box-shadow: 0 4px 14px rgba(30, 26, 23, .12); transition: border-color .3s; }
+.avt .fermer:hover { border-color: var(--ink); }
+.avt .fermer svg { width: 18px; height: 18px; }
+.avt .demo { position: fixed; left: max(14px, env(safe-area-inset-left, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; background: rgba(23, 18, 13, .94); border: 1px solid var(--ligne); border-radius: 999px; padding: 5px 8px 4px 14px; font-size: 13px; max-width: calc(100vw - 28px); }
+.avt .demo span { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--laiton); margin-right: 6px; }
+.avt .demo button { border: 0; background: none; color: var(--creme-2); padding: 4px 8px 2px; border-radius: 999px; }
+.avt .demo button[aria-pressed="true"] { background: var(--laiton); color: var(--nuit); }
+.avt .demo .rejouer { border-left: 1px solid var(--ligne); border-radius: 0 999px 999px 0; padding-left: 10px; }
+.avt .toast { position: fixed; left: 50%; bottom: max(70px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; margin: 0; background: var(--creme); color: var(--nuit); padding: 10px 18px 8px; border-radius: 999px; font-size: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); white-space: nowrap; }
+@media (max-width: 900px) {
+  .avt .carte { grid-template-columns: minmax(0, 1fr); }
+  .avt .carte__media { padding: 14px 14px 0; gap: 12px; }
+  .avt .carte__photo { max-height: 60dvh; }
+  .avt .carte__texte { padding: 22px 20px 26px; gap: 14px; }
+  .avt .insta { width: 48px; padding: 0; justify-content: center; } .avt .insta span { display: none; } .avt .carte__logo { width: 112px; }
+  .avt .vignette { width: 42px; }
+  .avt .defile { gap: 8px; }
+  .avt .fermer { top: 22px; right: 22px; }
+}
+@media (max-width: 760px) {
+  .avt .cadre-scene { padding-left: 0; padding-right: 0; }
+  .avt .stage { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avt *::before, .avt *::after { animation: none !important; transition-duration: .01s !important; }
+}
+/* ---------- la vraie page (30.11.2026) : tête claire et la maison, comme une décoration (carnet retiré le même jour) ----------
+   Signes : la tuile kraft numérotée (porte de la maison du modèle de Laetitia) et la guirlande en feston (composant Feston).
+   Kraft relevé sur le rendu : #CB9461. Terracotta (var(--accent)) réservée aux actions et à l'italique des titres (charte du site). */
+.avt.avent-t { color: var(--ink); --kraft: #CB9461; --kraft-fonce: #B07B4B; }
+.avt.avent-t .mention { color: var(--muted); letter-spacing: .28em; font-size: 12px; }
+.avt.avent-t h1, .avt.avent-t h2, .avt.avent-t h3 { color: var(--ink); }
+.avt.avent-t h1 em, .avt.avent-t h2 em, .avt.avent-t h3 em { color: var(--accent); font-style: italic; }
+
+/* la tuile kraft */
+.avt .tuile { position: relative; display: inline-grid; place-items: center; width: 64px; aspect-ratio: 1; flex: none; border-radius: 3px;
+  background: radial-gradient(120% 90% at 30% 20%, rgba(255, 236, 205, .22), transparent 60%), linear-gradient(160deg, #D29C69, var(--kraft) 45%, #BF8955);
+  box-shadow: inset 0 0 0 1px rgba(120, 78, 36, .45), inset 0 0 0 5px rgba(255, 238, 212, .10), inset 0 -10px 14px -10px rgba(90, 55, 20, .35), 0 1px 1px rgba(60, 38, 14, .25), 0 6px 14px -8px rgba(60, 38, 14, .45);
+  font-family: var(--serif); font-size: 26px; line-height: 1; color: #F8F1E4; text-shadow: 0 1px 0 rgba(80, 50, 18, .6); padding-right: .3em; }
+.avt .tuile::after { content: ""; position: absolute; right: 11%; top: 50%; width: 9%; aspect-ratio: 1; border-radius: 50%; transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 30%, #FBEBC0, #CDA552 55%, #7C5B20); box-shadow: 0 1px 1px rgba(0, 0, 0, .35); }
+.avt .tuile--jour { animation: tuileJour 2.6s ease-in-out infinite; }
+@keyframes tuileJour { 50% { box-shadow: inset 0 0 0 1px rgba(120, 78, 36, .45), inset 0 0 0 5px rgba(255, 238, 212, .10), 0 0 0 4px rgba(226, 179, 90, .28), 0 0 26px rgba(226, 179, 90, .55); } }
+
+/* tête : titre à gauche, état du jour à droite */
+.avt .tete { padding-block: 40px 24px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px 48px; align-items: end; }
+.avt .tete h1 { margin: 12px 0 0; font-size: clamp(44px, 4.6vw, 66px); line-height: 1.02; }
+@media (min-width: 1000px) { .avt .tete h1 { white-space: nowrap; } }
+.avt .tete__jour { display: flex; align-items: center; gap: 16px 18px; flex-wrap: wrap; justify-content: flex-end; padding-bottom: 6px; }
+.avt .tete__jour .tuile { width: 58px; font-size: 24px; }
+.avt .tete__jour-texte { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 220px; }
+.avt .tete__jour .quand { margin: 0; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.avt .tete__jour .titre { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.15; color: var(--ink); }
+.avt .tete__jour .titre em { color: var(--accent); }
+.avt .tete__jour [hidden] { display: none; }
+
+/* la maison, sans bloc sombre autour */
+.avt .cadre-scene { padding-bottom: 0; }
+.avt .stage { width: min(100%, calc(max(62vh, 100vh - 250px) * 16 / 9)); aspect-ratio: 3840 / 2160; border-radius: var(--radius); box-shadow: 0 30px 70px -30px rgba(30, 20, 10, .55); }
+.avt .consigne { max-width: 64ch; margin: 22px auto 0; text-align: center; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+
+/* portes ouvertes : la photo du jour, claire et entière dans l'ouverture */
+.avt .case .niche.photo { background-size: cover; background-position: center 42%; filter: brightness(1.07) saturate(1.05); }
+.avt .case .niche::after { background: none; box-shadow: inset 0 0 0 2px rgba(203, 148, 97, .95), inset 0 7px 9px -7px rgba(40, 24, 8, .45); }
+.avt .stage.portrait .case .niche::after { box-shadow: inset 0 0 0 1.5px rgba(203, 148, 97, .95), inset 0 5px 7px -5px rgba(40, 24, 8, .45); }
+.avt .case.vu .battant.g { transform: rotateY(-98deg); }
+.avt .case.vu .battant.g .face::after { background: linear-gradient(90deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .05)); }
+
+
+
+/* « Mon calendrier de l'Avent » (30.11.2026) : texte à la première personne, voix du site ; filet encre */
+.avt .apropos { padding-block: 72px 96px; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px 64px; align-items: start; }
+.avt .apropos h2 { margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1.1; }
+.avt .apropos__texte { border-top: 1px solid var(--ink); padding-top: 28px; display: flex; flex-direction: column; gap: 16px; max-width: 62ch; }
+.avt .apropos__texte p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--ink); text-wrap: pretty; }
+.avt .apropos__texte .apropos__accroche { font-family: var(--serif); font-size: clamp(22px, 2vw, 26px); line-height: 1.35; }
+.avt .apropos__lien { align-self: flex-start; margin-top: 6px; font-size: 15px; font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.avt .apropos__lien:hover { color: var(--accent-dark); }
+@media (max-width: 999px) { .avt .apropos { grid-template-columns: minmax(0, 1fr); padding-block: 56px 72px; } }
+@media (max-width: 600px) { .avt .apropos__texte p { font-size: 16px; } }
+.avt .demo[hidden] { display: none !important; }
+.avt .carte__texte .texte { white-space: pre-line; }
+
+@media (max-width: 999px) {
+  .avt .tete { grid-template-columns: minmax(0, 1fr); padding-block: 36px 20px; align-items: start; }
+  .avt .tete__jour { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .avt .tete h1 { font-size: 42px; }
+  .avt .tete__jour { gap: 14px; }
+  .avt .tete__jour .bouton { width: 100%; justify-content: center; }
+  .avt .consigne { padding-inline: 16px; font-size: 15px; }
+}
+
+</style>

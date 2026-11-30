@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Maison de l’Avent · ton feed Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  /* Le titre, le téléphone sur fond uni, puis les 24 jours à écrire. Charte Casa Senso ; l'écran du téléphone garde le blanc d'Instagram. */
+  :root {
+    --fond: #FAF7F0; --carte: #FFFDF9; --sable: #F1EAE0; --encre: #1E1A17; --doux: #6F665D; --filet: #E6DDD0;
+    --olive: #404734; --terre: #A8532F; --ok: #4F6B3A;
+    --serif: 'Lora', Georgia, 'Times New Roman', serif; --sans: 'League Spartan', 'Helvetica Neue', Arial, sans-serif;
+    --ig: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --ig-texte: #0C1014; --ig-gris: #737373; --ig-filet: #DBDBDB; --ig-bouton: #EFEFEF; --ig-bleu: #0095F6; --ig-lien: #00376B;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+  .page { max-width: 1080px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(80px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+
+  /* titre */
+  .tete { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 0 34px; }
+  .marque { font-family: var(--serif); font-size: 18px; letter-spacing: .01em; color: var(--doux); }
+  .tete h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 6vw, 64px); line-height: 1.02; letter-spacing: -.015em; }
+  .tete h1 em { color: var(--terre); }
+  .tete p { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--doux); }
+
+  /* le téléphone */
+  .zone-tel { display: flex; justify-content: center; }
+  .cadre-tel { position: relative; }
+  .iphone { position: absolute; top: 0; left: 0; width: 417px; height: 876px; border-radius: 68px; padding: 12px; transform-origin: 0 0;
+    background: linear-gradient(145deg, #C9C6C0 0%, #8A8782 22%, #B4B1AB 46%, #7A7873 70%, #BDBAB4 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), inset 0 0 0 3px rgba(0,0,0,.18), 0 2px 4px rgba(30,26,23,.12), 0 30px 60px -20px rgba(30,26,23,.35), 0 60px 120px -40px rgba(30,26,23,.25); }
+  .iphone::before { content: ""; position: absolute; inset: 4px; border-radius: 64px; background: #0B0B0C; }
+  .bouton { position: absolute; width: 4px; border-radius: 2px; background: #9C9993; }
+  .b1 { left: -3px; top: 150px; height: 30px; } .b2 { left: -3px; top: 205px; height: 60px; } .b3 { left: -3px; top: 280px; height: 60px; } .b4 { right: -3px; top: 240px; height: 96px; }
+  .ecran { text-align: left; position: relative; width: 393px; height: 852px; border-radius: 56px; overflow: hidden; background: #fff; color: var(--ig-texte); font-family: var(--ig); font-size: 14px; line-height: 18px; }
+  .ile { position: absolute; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 25; }
+  .statut { position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 46px; z-index: 20; background: #fff; font-weight: 600; font-size: 16px; }
+  .statut .icones { display: flex; gap: 6px; align-items: center; }
+  .vue { position: absolute; inset: 54px 0 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: #fff; }
+  .vue::-webkit-scrollbar { display: none; }
+  .vue[hidden] { display: none; }
+  .barre { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; height: 44px; padding: 0 12px; background: #fff; }
+  .barre b { font-size: 16px; font-weight: 700; }
+  .barre .droite { display: flex; gap: 18px; align-items: center; }
+  .ic { width: 24px; height: 24px; display: block; }
+  .clic { border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; color: inherit; }
+  .profil { display: grid; grid-template-columns: 86px 1fr; gap: 22px; align-items: center; padding: 6px 16px 0; }
+  .avatar { width: 86px; height: 86px; border-radius: 50%; display: block; object-fit: cover; }
+  .compteurs { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .compteurs span { display: flex; flex-direction: column; font-size: 14px; line-height: 17px; }
+  .compteurs b { font-size: 17px; font-weight: 600; line-height: 21px; }
+  .bio { padding: 10px 16px 0; }
+  .bio .nom { font-weight: 600; display: block; }
+  .bio .lien { color: var(--ig-lien); font-weight: 600; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr 1fr 34px; gap: 6px; padding: 14px 16px 0; }
+  .actions span { display: grid; place-items: center; height: 32px; border-radius: 8px; background: var(--ig-bouton); font-weight: 600; }
+  .actions .suivre { background: var(--ig-bleu); color: #fff; }
+  .une { display: flex; gap: 14px; padding: 16px 16px 4px; overflow: hidden; }
+  .une div { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 66px; flex: none; font-size: 12px; }
+  .une img { width: 66px; height: 66px; border-radius: 50%; display: block; }
+  .onglets { position: sticky; top: 44px; z-index: 4; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; background: #fff; border-bottom: 1px solid var(--ig-filet); }
+  .onglets span { display: grid; place-items: center; height: 44px; color: var(--ig-gris); }
+  .onglets .on { color: var(--ig-texte); box-shadow: inset 0 -1px 0 var(--ig-texte); }
+  .grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding-bottom: 90px; }
+  .case { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; overflow: hidden; background: #F2F2F2; cursor: pointer; }
+  .case img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .case svg { position: absolute; top: 7px; right: 7px; width: 18px; height: 18px; color: #fff; filter: drop-shadow(0 0 1.5px rgba(0,0,0,.5)); }
+  .publi { padding-bottom: 16px; }
+  .publi__tete { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-weight: 600; }
+  .publi__tete img { width: 32px; height: 32px; border-radius: 50%; }
+  .publi__tete .plus { margin-left: auto; }
+  .publi__image { position: relative; }
+  .publi__image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .publi__image .compte { position: absolute; top: 12px; right: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(18,18,18,.7); color: #fff; font-size: 12px; }
+  .publi__icones { position: relative; display: flex; align-items: center; gap: 16px; padding: 10px 12px 6px; }
+  .publi__icones .sauver { margin-left: auto; }
+  .publi__points { display: flex; gap: 4px; position: absolute; left: 50%; transform: translateX(-50%); }
+  .publi__points i { width: 6px; height: 6px; border-radius: 50%; background: #C7C7C7; }
+  .publi__points i:first-child { background: var(--ig-bleu); }
+  .publi__legende { padding: 2px 12px 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .publi__legende b { font-weight: 600; }
+  .publi__legende .vide { color: var(--ig-gris); }
+  .publi__date { padding: 6px 12px 0; color: var(--ig-gris); font-size: 12px; }
+  .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 12px; background: #fff; border-top: 1px solid #EFEFEF; z-index: 20; }
+  .nav .moi { width: 26px; height: 26px; border-radius: 50%; outline: 1px solid var(--ig-texte); outline-offset: 1px; }
+  .indicateur { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #000; z-index: 26; }
+
+  /* les textes : une colonne éditoriale */
+  .tete .sous { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--doux); }
+  .tete .intro { max-width: 52ch; color: var(--doux); font-size: 17px; letter-spacing: 0; text-transform: none; margin-top: 10px; text-wrap: pretty; }
+  .avancement { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(260px, 100%); margin-top: 14px; font-size: 14px; color: var(--doux); }
+  .avancement b { font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--encre); }
+  .jauge { display: block; width: 100%; height: 3px; border-radius: 2px; background: var(--filet); overflow: hidden; }
+  .jauge i { display: block; height: 100%; width: 0; background: var(--olive); transition: width .4s ease; }
+  .vers-feed { margin-top: 8px; font-size: 14px; color: var(--olive); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+  .vers-feed::after { content: " ↓"; }
+  .lecture { max-width: 820px; margin: 0 auto 10px; padding: 12px 16px; border-radius: 8px; background: var(--sable); color: var(--doux); font-size: 14px; text-align: center; }
+  .textes { margin: 30px auto 0; }
+  .jours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; align-items: start; border-bottom: 1px solid var(--filet); }
+  .jour { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 36px 0; border-top: 1px solid var(--filet); scroll-margin-top: 24px; }
+  .jour__photo { width: 120px; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; padding: 0; border: 0; cursor: pointer; background: var(--sable); align-self: start; outline: 2px solid transparent; outline-offset: 4px; transition: outline-color .3s; }
+  .jour.actif .jour__photo { outline-color: var(--terre); }
+  .jour__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .jour__photo:hover img { transform: scale(1.03); }
+  .jour__corps { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .jour__ligne { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--doux); }
+  .jour__n { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; text-wrap: balance; margin-top: -6px; }
+  .champ { display: flex; flex-direction: column; gap: 6px; }
+  .champ span { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--doux); }
+  .champ input, .champ textarea { width: 100%; border: 0; transition: background .2s, border-color .2s; }
+  .champ input { padding: 6px 0 10px; border-bottom: 1px solid var(--filet); border-radius: 0; background: transparent; font-family: var(--serif); font-size: 20px; line-height: 1.3; }
+  .champ input:focus { outline: none; border-bottom-color: var(--olive); }
+  .champ textarea { min-height: 110px; padding: 14px 16px; border-radius: 6px; background: var(--sable); font-family: var(--sans); font-size: 16px; line-height: 1.55; resize: vertical; }
+  .champ textarea:focus { outline: none; background: #EDE4D7; }
+  .champ input::placeholder, .champ textarea::placeholder { color: #A99E92; }
+  .champ input:disabled, .champ textarea:disabled { opacity: .75; }
+  .jour__pied { display: flex; align-items: center; gap: 12px; min-height: 34px; font-size: 13px; color: var(--doux); font-variant-numeric: tabular-nums; }
+  .jour__pied .compteur { margin-left: auto; white-space: nowrap; }
+  .etat { display: inline-flex; align-items: center; gap: 6px; }
+  .etat::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--filet); }
+  .etat.ok::before { background: var(--ok); }
+  .etat.attente::before { background: var(--terre); }
+  .etat.erreur { color: var(--terre); }
+  .etat.erreur::before { background: var(--terre); }
+
+  /* le feed, en bas */
+  .feed { margin-top: 110px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .feed .petit { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--doux); }
+  .feed h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; }
+  .feed__aide { color: var(--doux); margin-bottom: 30px; }
+  .badge-exemple { display: inline-block; margin-left: 0; padding: 3px 9px 2px; border-radius: 999px; background: var(--sable); color: var(--terre); font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; vertical-align: 3px; }
+  .badge-exemple[hidden] { display: none; }
+  .jour.exemple input, .jour.exemple textarea { color: #6A6058; }
+  .note-exemple { font-size: 14px; color: var(--terre); margin-top: -4px; }
+  .garder { white-space: nowrap; margin-left: auto; margin-right: 12px; min-height: 34px; padding: 0 14px; border: 1px solid var(--olive); border-radius: 999px; background: var(--olive); color: var(--fond); font-size: 14px; cursor: pointer; }
+  .garder:hover { background: #2F3526; }
+  .garder[hidden], .note-exemple[hidden] { display: none; }
+  .etat button { border: 0; background: none; padding: 0; color: var(--terre); text-decoration: underline; cursor: pointer; }
+
+  @media (max-width: 900px) { .jours { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .jour { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 30px 0; } .jour__photo { width: 96px; } .champ input { font-size: 18px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="tete">
+    <p class="marque">casa senso</p>
+    <h1>La Maison de l’<em>Avent</em></h1>
+    <p class="sous">Vingt-quatre posts Instagram · du 1<sup>er</sup> au 24 décembre</p>
+    <p class="intro">Pour chaque jour, écris un titre et quelques lignes. Tout s’enregistre au fur et à mesure, et le feed en bas de page te montre le résultat. Les quatre premiers jours ont un exemple pour te lancer.</p>
+    <div class="avancement" aria-live="polite"><span><b id="nb-faits">0</b> sur 24 jours écrits</span><span class="jauge"><i id="jauge"></i></span></div>
+    <a class="vers-feed" href="#feed">Voir le feed</a>
+  </header>
+
+  <p class="lecture" id="lecture" hidden>Cette page est en lecture seule. Pour écrire, ouvre le lien complet que Diego t’a envoyé.</p>
+  <section class="textes" aria-label="Les 24 jours">
+    <div class="jours" id="jours"></div>
+  </section>
+
+  <section class="feed" id="feed" aria-labelledby="t-feed">
+    <p class="petit">Le résultat</p>
+    <h2 id="t-feed">Ton feed au 24 décembre</h2>
+    <p class="feed__aide">Touche une photo pour lire le post avec ton texte.</p>
+  <div class="zone-tel">
+    <div class="cadre-tel" id="cadre-tel">
+      <div class="iphone" id="iphone">
+        <span class="bouton b1"></span><span class="bouton b2"></span><span class="bouton b3"></span><span class="bouton b4"></span>
+        <div class="ecran">
+          <div class="ile"></div>
+          <div class="statut" aria-hidden="true">
+            <span>9:41</span>
+            <span class="icones">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.2 0 4.2.9 5.7 2.3l1.1-1.1A9.6 9.6 0 0 0 8 .7 9.6 9.6 0 0 0 1.2 3.5l1.1 1.1A8 8 0 0 1 8 2.3zm0 3.2c1.3 0 2.5.5 3.4 1.4l1.1-1.1A6.4 6.4 0 0 0 8 3.9a6.4 6.4 0 0 0-4.5 1.9l1.1 1.1c.9-.9 2.1-1.4 3.4-1.4zm0 3.2c.5 0 .9.2 1.2.5L8 10.4 6.8 9.2c.3-.3.7-.5 1.2-.5z"/></svg>
+              <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg>
+            </span>
+          </div>
+
+          <div class="vue" id="vue-profil">
+            <div class="barre">
+              <span class="clic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+              <b>casa_senso.ch</b>
+              <span class="droite">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4.5 1.6 6.4 2.5 7.2H3.5C4.4 15.4 6 13.5 6 9z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+                <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+              </span>
+            </div>
+            <div class="profil">
+              <img class="avatar" src="img/avatar.jpg" alt="">
+              <div class="compteurs"><span><b>27</b>publications</span><span><b>102</b>followers</span><span><b>28</b>suivis</span></div>
+            </div>
+            <div class="bio">
+              <span class="nom">Casa senso</span>
+              ✨ Des intérieurs qui prennent sens<br>
+              🏡 Aménagement &amp; décoration sur mesure<br>
+              🛋️ Mobilier, commandes &amp; installation<br>
+              🔑 Projets clé en main<br>
+              <span class="lien">www.casa-senso.ch</span>
+            </div>
+            <div class="actions" aria-hidden="true"><span class="suivre">Suivre</span><span>Message</span><span>Contacter</span>
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-3.8 3.6-6 7-6s6.2 2.2 7 6M19 8v6M16 11h6"/></svg></span></div>
+            <div class="une" aria-hidden="true">
+              <div><img src="img/hl1.jpg" alt="">Moodboard</div><div><img src="img/hl2.jpg" alt="">Chantiers</div><div><img src="img/hl3.jpg" alt="">Voyages</div><div><img src="img/hl4.jpg" alt="">Shopping</div><div><img src="img/hl5.jpg" alt="">Idées déco</div>
+            </div>
+            <div class="onglets" aria-hidden="true">
+              <span class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+              <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5"/><path d="M10 12v6l5-3z" fill="currentColor"/></svg></span>
+              <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 19.5c1.1-2.6 3.2-4 5.8-4s4.7 1.4 5.8 4"/></svg></span>
+            </div>
+            <div class="grille" id="grille"></div>
+          </div>
+
+          <div class="vue" id="vue-fil" hidden>
+            <div class="barre">
+              <button class="clic" type="button" id="retour" aria-label="Revenir au profil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <b>Publications</b><span></span>
+            </div>
+            <div id="fil"></div>
+          </div>
+
+          <div class="nav" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5V21h-5.5v-6h-6v6H3.5z"/></svg>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5"/><path d="M10 12v6l5-3z" fill="currentColor"/></svg>
+            <img class="moi" src="img/avatar.jpg" alt="">
+          </div>
+          <span class="indicateur"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const THEMES = {
+    1: ['La table de la luge', 6], 2: ['Terracotta et noir', 6], 3: ['Le sapin aux poinsettias dorés', 4], 4: ['« All you need is Christmas »', 3],
+    5: ['Lilas et pêche', 5], 6: ['Le buffet aux sapins de papier', 4], 7: ['Rotin et bois', 5], 8: ['Couronne et casse-noisettes', 4],
+    9: ['Le sapin floqué gourmand', 5], 10: ['Pain d’épices', 5], 11: ['Lilas, rose et noir', 7], 12: ['Les lettres « Noël »', 3],
+    13: ['L’esprit pull de Noël', 4], 14: ['Blanc et or', 5], 15: ['Le sapin floqué rose', 4], 16: ['Sauge et petites maisons blanches', 5],
+    17: ['Lilas et anthracite', 5], 18: ['Le buffet des casse-noisettes', 5], 19: ['Pain d’épices et rouge', 4], 20: ['Ivoire, noir et or', 4],
+    21: ['Le sapin aux poinsettias rouges', 4], 22: ['Anthracite et étoiles', 5], 23: ['Velours rouge et vert', 5], 24: ['Le buffet du Père Noël', 4],
+  };
+  const MAX_TITRE = 150, MAX_TEXTE = 2200;
+  /* exemples pour lancer Laetitia : affichés tant que rien n'est enregistré pour le jour */
+  const EXEMPLES = {
+    1: ['Fenêtre 1 · La table de la luge',
+      'Et voilà la première fenêtre ! ✨\n\nUne vieille luge en bois en guise de centre de table, du lin vert sapin et des branches givrées… J’adore quand un objet chargé d’histoire donne le ton à toute la table.\n\nÀ demain pour la suite 😉'],
+    2: ['Fenêtre 2 · Terracotta et noir',
+      'Qui a dit que Noël devait forcément être rouge et vert ? 😉\n\nDu terracotta, du noir et des fleurs couleur pêche, avec les serviettes nouées en petit nœud papillon. Une table chaleureuse et élégante, un vrai coup de cœur ❤️'],
+    3: ['Fenêtre 3 · Le sapin doré',
+      'Un sapin tout simple, sublimé par des poinsettias dorés et quelques boules ivoire ✨\n\nPour moi, une déco de Noël doit d’abord créer une émotion… et celui-ci me fait fondre ☺️\n\nEt vous, plutôt sapin classique ou sapin fleuri ?'],
+    4: ['Fenêtre 4 · All you need is Christmas',
+      'Un petit mot glissé sur chaque assiette, et vos invités sourient avant même de s’asseoir ❤️\n\nMon astuce : une vaisselle blanche, et le rouge sur la nappe et les sets. Simple, chic et tellement festif !'],
+  };
+  const p2 = n => String(n).padStart(2, '0');
+  const $ = id => document.getElementById(id);
+  const dateLongue = n => new Date(2026, 11, n).toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 décembre$/, ' 1er décembre');
+
+  /* clé d'écriture : dans le lien (?cle=…), gardée sur cet appareil */
+  let cle = new URLSearchParams(location.search).get('cle');
+  try { if (cle) localStorage.setItem('avent-cle', cle); else cle = localStorage.getItem('avent-cle'); } catch (e) {}
+  const peutEcrire = !!cle;
+
+  /* textes : enregistrés (serveur) et brouillons (cet appareil, au cas où) */
+  const TEXTES = {};
+  for (let n = 1; n <= 24; n++) TEXTES[n] = { titre: '', texte: '' };
+  const brouillon = {
+    lire() { try { return JSON.parse(localStorage.getItem('avent-brouillons') || '{}'); } catch (e) { return {}; } },
+    ecrire(b) { try { localStorage.setItem('avent-brouillons', JSON.stringify(b)); } catch (e) {} },
+  };
+  /* copie, sur cet appareil, du dernier texte enregistré pour chaque jour */
+  const sauves = {
+    lire() { try { return JSON.parse(localStorage.getItem('avent-sauves') || '{}'); } catch (e) { return {}; } },
+    noter(n, doc) { try { const s = this.lire(); s[n] = doc; localStorage.setItem('avent-sauves', JSON.stringify(s)); } catch (e) {} },
+  };
+
+  /* ---------- le téléphone ---------- */
+  const POSTS = [...Array.from({ length: 24 }, (_, i) => 24 - i).map(n => ({ jour: n, src: 'img/j' + p2(n) + '.jpg' })),
+    { src: 'img/old3.jpg' }, { src: 'img/old2.jpg' }, { src: 'img/old1.jpg' }];
+  const NS = 'http://www.w3.org/2000/svg';
+  function svg(d, attrs) {
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
+    for (const x of [].concat(d)) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', x); s.append(p); }
+    return s;
+  }
+  const trait = { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'ic' };
+  const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+  const image = (src, alt, lazy) => { const i = document.createElement('img'); i.src = src; i.alt = alt || ''; if (lazy) i.loading = 'lazy'; return i; };
+
+  $('grille').replaceChildren(...POSTS.map((p, i) => {
+    const b = el('button', 'case', image(p.src, p.jour ? 'Jour ' + p.jour + ', ' + THEMES[p.jour][0] : 'Publication déjà en ligne', i > 8));
+    b.type = 'button';
+    if (p.jour) b.append(svg('M7 2h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm-4 5v13a2 2 0 0 0 2 2h13v-2H5V7z', { fill: 'currentColor' }));
+    b.addEventListener('click', () => ouvrirPost(i, p.jour));
+    return b;
+  }));
+
+  const legendes = {};
+  $('fil').replaceChildren(...POSTS.map((p, i) => {
+    const tete = el('div', 'publi__tete', image('img/avatar.jpg'), 'casa_senso.ch',
+      el('span', 'plus', svg('M4 12h.01M12 12h.01M20 12h.01', { fill: 'none', stroke: 'currentColor', 'stroke-width': '3', 'stroke-linecap': 'round', class: 'ic' })));
+    const img = el('div', 'publi__image', image(p.src, p.jour ? 'Jour ' + p.jour : 'Publication', true));
+    if (p.jour) img.append(el('span', 'compte', '1/' + THEMES[p.jour][1]));
+    const icones = el('div', 'publi__icones',
+      svg('M12 20.5s-8-4.7-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z', trait),
+      svg('M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3.5 20l1.2-4.1A8.5 8.5 0 1 1 20.5 11.5z', trait),
+      svg(['M21.5 3 3 10.2l7.4 3.1L21.5 3z', 'M21.5 3l-6.7 18-4.4-7.7'], trait));
+    if (p.jour) { const pts = el('span', 'publi__points'); for (let k = 0; k < Math.min(THEMES[p.jour][1], 5); k++) pts.append(document.createElement('i')); icones.append(pts); }
+    const sauver = svg('M19 21l-7-5.2L5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z', trait); sauver.classList.add('sauver'); icones.append(sauver);
+    const bloc = el('article', 'publi', tete, img, icones);
+    bloc.id = 'publi-' + i;
+    if (p.jour) {
+      const leg = el('p', 'publi__legende');
+      legendes[p.jour] = leg;
+      bloc.append(leg, el('p', 'publi__date', p.jour + ' décembre'));
+    }
+    return bloc;
+  }));
+
+  function majLegende(n) {
+    const leg = legendes[n]; if (!leg) return;
+    const { titre, texte } = TEXTES[n];
+    const corps = [titre.trim(), texte.trim()].filter(Boolean).join('\n');
+    leg.replaceChildren(el('b', '', 'casa_senso.ch'), ' ', corps ? corps : el('span', 'vide', 'Titre et texte à venir'));
+  }
+
+  function ouvrirPost(i, jour) {
+    $('vue-profil').hidden = true; $('vue-fil').hidden = false;
+    $('vue-fil').scrollTop = $('publi-' + i).offsetTop - 44;
+    if (jour) marquer(jour, false);
+  }
+  $('retour').addEventListener('click', () => { $('vue-fil').hidden = true; $('vue-profil').hidden = false; });
+
+  /* le téléphone prend la place disponible */
+  function ajuster() {
+    const dispoL = Math.min(document.querySelector('.page').clientWidth, 520);
+    const s = Math.min(1, dispoL / 417, Math.max(.62, (innerHeight * .86) / 876));
+    $('iphone').style.transform = 'scale(' + s + ')';
+    $('cadre-tel').style.width = Math.round(417 * s) + 'px';
+    $('cadre-tel').style.height = Math.round(876 * s) + 'px';
+  }
+  addEventListener('resize', ajuster); ajuster();
+
+  /* ---------- les 24 jours ---------- */
+  const cartes = {};
+  $('jours').replaceChildren(...Array.from({ length: 24 }, (_, i) => {
+    const n = i + 1;
+    const photo = el('button', 'jour__photo', image('img/t-j' + p2(n) + '.jpg', '', true));
+    photo.type = 'button'; photo.setAttribute('aria-label', 'Voir le post du jour ' + n + ' dans le téléphone');
+    photo.addEventListener('click', () => { ouvrirPost(POSTS.findIndex(p => p.jour === n), n); $('cadre-tel').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+
+    const titre = document.createElement('input');
+    titre.type = 'text'; titre.id = 'titre-' + n; titre.maxLength = MAX_TITRE; titre.placeholder = 'Le titre du jour ' + n; titre.disabled = !peutEcrire;
+    const texte = document.createElement('textarea');
+    texte.id = 'texte-' + n; texte.maxLength = MAX_TEXTE; texte.rows = 4; texte.placeholder = 'Le texte du post…'; texte.disabled = !peutEcrire;
+    const compteur = el('span', 'compteur', '0 / ' + MAX_TEXTE);
+    const etat = el('span', 'etat', peutEcrire ? 'Rien d’écrit' : '');
+    const badge = el('span', 'badge-exemple', 'Exemple'); badge.hidden = true;
+    const garder = el('button', 'garder', 'Garder ce texte'); garder.type = 'button'; garder.hidden = true;
+    const noteEx = el('p', 'note-exemple', 'Un exemple pour t’inspirer : garde-le, modifie-le ou remplace-le.'); noteEx.hidden = true;
+    garder.addEventListener('click', () => { quitterExemple(n); enregistrer(n); });
+
+    const lt = el('label', 'champ', el('span', '', 'Titre'), titre); lt.htmlFor = titre.id;
+    const lx = el('label', 'champ', el('span', '', 'Texte'), texte); lx.htmlFor = texte.id;
+    const carte = el('article', 'jour', photo, el('div', 'jour__corps',
+      el('div', 'jour__ligne', el('span', '', 'Jour ' + n + ' · ' + dateLongue(n)), badge),
+      el('h3', 'jour__n', THEMES[n][0]), noteEx, lt, lx, el('div', 'jour__pied', etat, garder, compteur)));
+    carte.id = 'jour-' + n;
+    cartes[n] = { carte, titre, texte, compteur, etat, badge, garder, noteEx, exemple: false, minuterie: null, envoye: { titre: '', texte: '' }, enCours: false, encore: false };
+
+    const surSaisie = () => {
+      quitterExemple(n);
+      TEXTES[n] = { titre: titre.value, texte: texte.value };
+      compteur.textContent = texte.value.length + ' / ' + MAX_TEXTE;
+      ajusterHauteur(texte); majLegende(n); majAvancement();
+      const b = brouillon.lire(); b[n] = TEXTES[n]; brouillon.ecrire(b);
+      montrerEtat(n, 'attente', 'Enregistrement…');
+      clearTimeout(cartes[n].minuterie);
+      cartes[n].minuterie = setTimeout(() => enregistrer(n), 900);
+    };
+    titre.addEventListener('input', surSaisie); texte.addEventListener('input', surSaisie);
+    titre.addEventListener('blur', () => enregistrer(n)); texte.addEventListener('blur', () => enregistrer(n));
+    titre.addEventListener('focus', () => marquer(n, true)); texte.addEventListener('focus', () => marquer(n, true));
+    return carte;
+  }));
+
+  function montrerExemple(n) {
+    const c = cartes[n], [t, x] = EXEMPLES[n];
+    c.exemple = true; TEXTES[n] = { titre: t, texte: x };
+    c.carte.classList.add('exemple'); c.badge.hidden = false; c.noteEx.hidden = false; c.garder.hidden = !peutEcrire;
+    montrerEtat(n, '', 'Exemple, pas encore enregistré');
+  }
+  function quitterExemple(n) {
+    const c = cartes[n]; if (!c.exemple) return;
+    c.exemple = false; c.carte.classList.remove('exemple'); c.badge.hidden = true; c.noteEx.hidden = true; c.garder.hidden = true;
+  }
+  function ajusterHauteur(t) { t.style.height = 'auto'; t.style.height = Math.max(96, t.scrollHeight + 2) + 'px'; }
+  function montrerEtat(n, classe, texte, reessayer) {
+    const e = cartes[n].etat; e.className = 'etat ' + classe; e.replaceChildren(texte);
+    if (reessayer) { const b = el('button', '', 'Réessayer'); b.type = 'button'; b.addEventListener('click', () => enregistrer(n)); e.append(' ', b); }
+  }
+  function heure(iso) { const d = iso ? new Date(iso) : new Date(); return d.toLocaleTimeString('fr-CH', { hour: '2-digit', minute: '2-digit' }); }
+  function majAvancement() {
+    let faits = 0; for (let n = 1; n <= 24; n++) if (!cartes[n].exemple && TEXTES[n].titre.trim() && TEXTES[n].texte.trim()) faits++;
+    $('nb-faits').textContent = faits; $('jauge').style.width = (faits / 24 * 100) + '%';
+  }
+  function marquer(n, depuisSaisie) {
+    Object.values(cartes).forEach(c => c.carte.classList.remove('actif'));
+    cartes[n].carte.classList.add('actif');
+    if (!depuisSaisie) {
+      const idx = POSTS.findIndex(p => p.jour === n);
+      if ($('vue-fil').hidden === false) $('vue-fil').scrollTop = $('publi-' + idx).offsetTop - 44;
+    } else if (!$('vue-fil').hidden) {
+      $('vue-fil').scrollTop = $('publi-' + POSTS.findIndex(p => p.jour === n)).offsetTop - 44;
+    }
+  }
+
+  async function enregistrer(n) {
+    if (!peutEcrire) return;
+    const c = cartes[n];
+    clearTimeout(c.minuterie);
+    if (c.exemple) return; /* un exemple ne s'enregistre que si elle le garde ou le modifie */
+    const valeur = { titre: c.titre.value, texte: c.texte.value };
+    if (valeur.titre === c.envoye.titre && valeur.texte === c.envoye.texte) {
+      if (c.etat.classList.contains('attente')) montrerEtat(n, 'ok', 'Enregistré');
+      return;
+    }
+    if (c.enCours) { c.encore = true; return; }
+    c.enCours = true;
+    montrerEtat(n, 'attente', 'Enregistrement…');
+    try {
+      const r = await fetch('/api/textes', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'x-cle': cle }, body: JSON.stringify({ jour: n, ...valeur }) });
+      if (r.status === 403) throw new Error('cle');
+      if (!r.ok) throw new Error('serveur');
+      const doc = await r.json();
+      c.envoye = valeur;
+      sauves.noter(n, { ...valeur, modifie: doc.modifie });
+      const b = brouillon.lire(); delete b[n]; brouillon.ecrire(b);
+      montrerEtat(n, 'ok', 'Enregistré à ' + heure(doc.modifie));
+    } catch (e) {
+      montrerEtat(n, 'erreur', e.message === 'cle' ? 'Lien incomplet : demande le lien à Diego.' : 'Pas encore enregistré.', e.message !== 'cle');
+    } finally {
+      c.enCours = false;
+      if (c.encore) { c.encore = false; enregistrer(n); }
+    }
+  }
+
+  /* au départ : textes enregistrés, puis brouillons non envoyés de cet appareil */
+  async function charger() {
+    $('lecture').hidden = peutEcrire;
+    let serveur = {};
+    try {
+      const r = await fetch('/api/textes', { cache: 'no-store' });
+      if (r.ok) serveur = await r.json();
+    } catch (e) {}
+    const brouillons = brouillon.lire(), locaux = peutEcrire ? sauves.lire() : {};
+    for (let n = 1; n <= 24; n++) {
+      let s = serveur[n]; const c = cartes[n];
+      /* si cet appareil a enregistré plus récemment que ce que le serveur renvoie, on garde sa copie et on la renvoie */
+      const loc = locaux[n];
+      if (loc && (!s || new Date(loc.modifie) > new Date(s.modifie))) { if (!brouillons[n]) brouillons[n] = { titre: loc.titre, texte: loc.texte }; }
+      if (s) { quitterExemple(n); TEXTES[n] = { titre: s.titre || '', texte: s.texte || '' }; c.envoye = { ...TEXTES[n] }; }
+      else if (peutEcrire && brouillons[n]) quitterExemple(n);
+      if (peutEcrire && brouillons[n]) TEXTES[n] = { titre: brouillons[n].titre || '', texte: brouillons[n].texte || '' };
+      if (!s && !(peutEcrire && brouillons[n]) && EXEMPLES[n]) montrerExemple(n);
+      c.titre.value = TEXTES[n].titre; c.texte.value = TEXTES[n].texte;
+      c.compteur.textContent = c.texte.value.length + ' / ' + MAX_TEXTE;
+      ajusterHauteur(c.texte); majLegende(n);
+      if (s) montrerEtat(n, 'ok', 'Enregistré le ' + new Date(s.modifie).toLocaleDateString('fr-CH', { day: 'numeric', month: 'short' }) + ' à ' + heure(s.modifie));
+      if (peutEcrire && brouillons[n]) enregistrer(n);
+    }
+    majAvancement();
+  }
+  for (let n = 1; n <= 24; n++) { if (EXEMPLES[n]) { montrerExemple(n); cartes[n].titre.value = TEXTES[n].titre; cartes[n].texte.value = TEXTES[n].texte; } majLegende(n); }
+  charger();
+  const reajuster = () => Object.values(cartes).forEach(c => ajusterHauteur(c.texte));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reajuster);
+  addEventListener('load', reajuster);
+  let tReaj; addEventListener('resize', () => { clearTimeout(tReaj); tReaj = setTimeout(reajuster, 150); });
+  addEventListener('beforeunload', e => {
+    if (Object.values(cartes).some(c => c.enCours || c.etat.classList.contains('attente') || c.etat.classList.contains('erreur'))) { e.preventDefault(); e.returnValue = ''; }
+  });
+})();
+</script>
+</body>
+</html>
