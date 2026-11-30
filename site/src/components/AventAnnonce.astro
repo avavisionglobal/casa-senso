@@ -83,6 +83,9 @@ const surAvent = path === '/avent' || path.startsWith('/avent-');
         : enDecembre ? 'la fenêtre du ' + jour + ' décembre est ouverte'
         : 'les 24 fenêtres sont ouvertes';
       b.hidden = false;
+      var mesurer = function () { document.documentElement.style.setProperty('--bandeau-h', b.offsetHeight + 'px'); };
+      mesurer();
+      if (window.ResizeObserver) new ResizeObserver(mesurer).observe(b); else addEventListener('resize', mesurer);
     }
 
     var pop = document.querySelector('[data-avent-pop]');
@@ -121,7 +124,10 @@ const surAvent = path === '/avent' || path.startsWith('/avent-');
 
 <style is:global>
   /* ---------- bandeau ---------- */
-  .avent-bandeau { background: var(--olive); color: #F3EDE3; }
+  /* 30.11.2026 : le bandeau reste en haut au défilement, avec le menu juste dessous (--bandeau-h, posé par le script) */
+  .avent-bandeau { position: sticky; top: 0; z-index: 51; background: var(--olive); color: #F3EDE3; }
+  html body .site-header.site-header { top: var(--bandeau-h, 0px); }
+  html { scroll-padding-top: calc(var(--header-h) + var(--bandeau-h, 0px) + 1px); }
   .avent-bandeau[hidden] { display: none; }
   .avent-bandeau__lien { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding: 8px var(--gutter);
     font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: .06em; text-align: center; }

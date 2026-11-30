@@ -39,7 +39,6 @@ import ogAvent from '../assets/images/avent/og-maison-avent.jpg';
           </div>
         </div>
         <canvas id="poussiere" aria-hidden="true"></canvas>
-        <button class="passer" id="passer">Passer</button>
       </div>
       <p class="consigne">Une porte s’ouvre chaque matin, du 1<sup>er</sup> au 24 décembre. Touchez celle du jour.</p>
     </section>
@@ -210,8 +209,6 @@ import ogAvent from '../assets/images/avent/og-maison-avent.jpg';
 .avt .stage.focus .etiquette { opacity: 0; }
 .avt .stage.portrait .etiquette { font-size: 8.5px; letter-spacing: .16em; padding: 3px 7px 1px; }
 .avt #poussiere { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
-.avt .passer { position: absolute; right: 12px; bottom: 12px; z-index: 9; border: 1px solid rgba(244, 237, 224, .3); background: rgba(23, 18, 13, .6); color: var(--creme-2); border-radius: 999px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px 4px; opacity: 0; pointer-events: none; transition: opacity .4s; }
-.avt .stage.intro .passer { opacity: 1; pointer-events: auto; }
 .avt .bouton { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 12px 22px 10px; background: var(--terre); color: #FBF6EC; font-size: 15px; font-weight: 500; text-decoration: none; transition: background .3s; }
 .avt .bouton:hover { background: #874a2d; }
 .avt .bouton.clair { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 1px rgba(244, 237, 224, .45); }

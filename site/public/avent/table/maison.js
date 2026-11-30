@@ -352,7 +352,7 @@
       ouvrirLien();
     }, 5900);
   }
-  $('passer').addEventListener('click', e => { e.stopPropagation(); finIntro(); });
+  /* bouton « Passer » retiré le 30.11.2026 (demande de Diego) ; un clic sur une porte termine toujours l'arrivée */
   if ($('rejouer')) $('rejouer').addEventListener('click', () => { stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(jouerIntro, 400); });
 
   /* ---------- ouvrir une fenêtre ---------- */
