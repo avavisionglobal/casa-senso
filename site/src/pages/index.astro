@@ -24,6 +24,9 @@ import igBuffet from '../assets/images/accueil/insta-maison-buffet.jpg';
 import traitFauteuil from '../assets/images/traits/fauteuil-encre.png';
 import traitPorte from '../assets/images/traits/transformation-encre.png';
 import traitMaison from '../assets/images/traits/batisse-creme.png';
+// Noël 2026 (27.11.2026) : versions de saison des dessins, lot outputs/batches/CASA-NOEL-ACCUEIL-20261127 (GPT Image 2.5).
+import traitFauteuilNoel from '../assets/images/noel/fauteuil-noel-encre.png';
+import traitPorteNoel from '../assets/images/noel/porte-noel-encre.png';
 
 const instagram = 'https://www.instagram.com/casa_senso.ch/';
 
@@ -41,6 +44,7 @@ const insta = [
   { src: igChambre, alt: 'Maison de famille, chevet et bouquet de fleurs' },
   { src: igBuffet, alt: 'Maison de famille, buffet noir et mur de briques' },
 ];
+import maisonAvent from '../assets/images/avent/maison-accueil.jpg';
 ---
 <Base
   title="Casa Senso | Aménagement & décoration à Neuchâtel"
@@ -56,7 +60,7 @@ const insta = [
       ))}
     </div>
     <div class="hero-texte">
-      <p class="hero-kicker">Casa Senso · Neuchâtel</p>
+      <p class="hero-kicker"><span class="hors-noel">Casa Senso · Neuchâtel</span><span class="si-noel">Casa Senso · Noël à Neuchâtel</span></p>
       <h1 class="titre-serif">De l'idée à la <em>réalisation</em></h1>
       <p class="hero-sous">Le plaisir de choisir. La liberté de déléguer.</p>
     </div>
@@ -64,7 +68,8 @@ const insta = [
 
   <!-- 2. Intro (textes du site actuel) -->
   <section class="intro" data-stagger="120">
-    <Image class="trait" src={traitFauteuil} alt="" width={120} />
+    <Image class="trait hors-noel" src={traitFauteuil} alt="" width={120} />
+    <Image class="trait trait-noel si-noel" src={traitFauteuilNoel} alt="" width={150} />
     <h2 class="titre-serif">Des espaces pensés pour <em>vous</em>, jusque dans les moindres détails.</h2>
     <h3>Votre intérieur mérite de refléter votre personnalité, vos envies et votre façon de vivre.</h3>
     <div class="intro-texte">
@@ -112,6 +117,32 @@ const insta = [
     </div>
   </section>
 
+  <!-- 4 bis. La Maison de l'Avent (30.11.2026 → 6.1.2027) : section de saison, visible seulement en mode Noël -->
+  <section class="avent-accueil si-noel" aria-labelledby="avent-accueil-titre">
+    <a class="avent-accueil__img" href="/avent" tabindex="-1" aria-hidden="true">
+      <Image src={maisonAvent} alt="" widths={[640, 960, 1280]} sizes="(max-width: 999px) 100vw, 56vw" />
+    </a>
+    <div class="avent-accueil__texte" data-anim="up">
+      <p class="mention">Mon calendrier de l’Avent · 2026</p>
+      <h2 id="avent-accueil-titre" class="titre-serif">La Maison de l’<em>Avent</em></h2>
+      <p>Du 1<sup>er</sup> au 24 décembre, j’ouvre pour vous une porte de la maison chaque matin. Derrière, une table, un sapin ou un buffet que j’ai imaginé et décoré, pour vous en inspirer chez vous.</p>
+      <p class="avent-accueil__jour" data-avent-jour>La première porte s’ouvre le 1<sup>er</sup> décembre.</p>
+      <div class="avent-accueil__actions">
+        <ArrowButton href="/avent" label="Ouvrir le calendrier" />
+        <a class="lien" href="https://www.instagram.com/casa_senso.ch" target="_blank" rel="noopener">Suivre sur Instagram <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var el = document.querySelector('[data-avent-jour]'); if (!el) return;
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(new Date()).split('-').map(Number);
+      if (p[0] === 2026 && p[1] === 11 && p[2] === 30) el.textContent = 'La première porte s’ouvre demain matin.';
+      else if (p[0] === 2026 && p[1] === 12 && p[2] <= 24) el.textContent = 'Aujourd’hui, la porte du ' + (p[2] === 1 ? '1er' : p[2]) + ' décembre est ouverte.';
+      else if ((p[0] === 2026 && p[1] === 12) || p[0] > 2026) el.textContent = 'Les vingt-quatre portes sont ouvertes.';
+    })();
+  </script>
+
   <!-- 5. Carte projet -->
   <section class="projet-cta">
     <div class="carte" data-anim="up">
@@ -125,7 +156,8 @@ const insta = [
           <a class="lien" href="/prestations">Découvrez mes prestations <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <Image class="carte-trait" src={traitPorte} alt="" width={260} />
+      <Image class="carte-trait hors-noel" src={traitPorte} alt="" width={260} />
+      <Image class="carte-trait si-noel" src={traitPorteNoel} alt="" width={300} />
     </div>
   </section>
 
@@ -156,6 +188,7 @@ const insta = [
   const play = () => { clearInterval(timer); if (!reduced && slides.length > 1) timer = window.setInterval(next, 6000); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else play(); });
   play();
+
 </script>
 
 <style>
@@ -177,6 +210,10 @@ const insta = [
     .hero-texte > * { animation: cs-up 1.2s var(--ease) both; }
     .hero-texte .hero-sous { animation-delay: .25s; }
   }
+
+  /* ---------- Noël : dessin de saison de l'intro, motif crème sur la citation ---------- */
+  .intro :global(.trait.trait-noel) { width: 150px; }
+  :global(html.noel) .citation-bloc { background-image: linear-gradient(rgba(64, 71, 52, .8), rgba(64, 71, 52, .8)), url(/noel/motif-creme.png); background-size: auto, 300px; }
 
   /* ---------- 2. Intro ---------- */
   .intro { padding: 130px 20px 140px; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -235,6 +272,19 @@ const insta = [
   .citation footer { margin-top: 34px; font-family: var(--sans); font-weight: 500; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; opacity: .85; }
 
   /* ---------- 5. Carte projet ---------- */
+  /* ---------- La Maison de l'Avent (section de saison, 30.11.2026) ---------- */
+  .avent-accueil { padding: 140px var(--gutter) 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .avent-accueil__img { display: block; border-radius: var(--radius); overflow: hidden; }
+  .avent-accueil__img :global(img) { width: 100%; height: auto; display: block; transition: transform 1.2s var(--ease); }
+  .avent-accueil__img:hover :global(img) { transform: scale(1.02); }
+  .avent-accueil h2 { margin-top: 14px; font-size: 46px; line-height: 1.1; }
+  .avent-accueil__texte p:not(.mention) { margin-top: 20px; max-width: 520px; font-size: 17px; line-height: 1.7; }
+  .avent-accueil__texte .avent-accueil__jour { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--accent); }
+  .avent-accueil__actions { margin-top: 32px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  @media (max-width: 999px) {
+    .avent-accueil { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 90px; }
+    .avent-accueil h2 { font-size: 34px; }
+  }
   .projet-cta { padding: 140px var(--gutter); }
   .carte { background: var(--card); border-radius: calc(var(--radius) + 8px); padding: 72px 80px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: center; }
   .carte h2 { margin-top: 14px; font-size: 46px; }
@@ -268,6 +318,7 @@ const insta = [
     .hero-kicker { font-size: 12px; }
 
     .intro { padding: 72px 20px 80px; }
+    .intro :global(.trait.trait-noel) { width: 116px; }
     .intro :global(.trait) { width: 76px; margin-bottom: 22px; }
     .intro h2 { font-size: 32px; }
     .intro h3 { font-size: 18px; margin-top: 18px; }
