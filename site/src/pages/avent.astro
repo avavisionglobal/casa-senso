@@ -6,11 +6,13 @@
 // Date : le vrai jour (heure de Zurich) ; ?jour=N pour essayer une autre date (la barre de démo apparaît alors).
 import Base from '../layouts/Base.astro';
 import BandeOlive from '../components/BandeOlive.astro';
+import ogAvent from '../assets/images/avent/og-maison-avent.jpg';
 ---
 <Base
-  title="La Maison de l’Avent · calendrier de l’Avent 2026 | Casa Senso"
+  title="Calendrier de l'Avent | Casa Senso, décoration d'intérieur à Neuchâtel"
   description="La Maison de l’Avent de Casa Senso : du 1er au 24 décembre, une petite porte s’ouvre chaque matin sur une table, un sapin ou un buffet de fête imaginé par Laetitia, décoratrice d’intérieur à Neuchâtel."
-  ogImage="/avent/og-maison-avent.jpg"
+  intro={false}
+  image={ogAvent}
 >
   <div class="avt avent-t">
     <header class="tete conteneur">
