@@ -20,3 +20,12 @@ Le partage du post (2A/2B) se fait dans Instagram : Partager › Ajouter à la s
 Fabrication : assets existants composés dans Figma. Aucune génération, coût 0.
 Retours : en attente de Diego.
 Résultats : aucun (non publié).
+
+## Version 2 · 18.12.2026 · 2 stories simples (remplace la v1)
+Retour de Diego : « faire quelque chose comme elle a fait, simple, une story ou deux, c'est tout ». La série de 7 part en page 99 (section 207:382).
+Référence : sa story « La charge mentale en ce moment c'est comment chez toi ? » (capture de Diego) ; on reprend sa mise en page exacte : photo floutée et assombrie, question en gras au centre, sondage à 3 options, phrase fine dessous.
+Figma page 02, section 210:1134 :
+1. « Ta table de Noël cette année, c'est qui qui s'en occupe ? » · sondage « Moi, comme chaque année 💪 / Pas eu le temps 😩 / Je délègue 🤝 » · « @byselo_ a délégué la sienne. Je te montre le résultat dans la prochaine story 😉 ».
+2. « Le résultat chez @byselo_ ✨ » · son post partagé · sa légende citée « Moins de charge mentale et un résultat plus beau que ce que j'imaginais » 🤍.
+Fond : jour 8, photos 1 et 3 (floutées, voile brun 72 %). Polices de maquette : Figtree ExtraBold / Light, SF Pro pour le sondage ; à refaire dans Instagram avec « Fort », « Moderne », le vrai sticker sondage et le vrai partage. Les emojis ne s'affichent pas dans le rendu Figma.
+Textes de la story 1 et titre de la story 2 : proposés par Contrast. Aucune génération.
