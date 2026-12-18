@@ -29,3 +29,5 @@ Figma page 02, section 210:1134 :
 2. « Le résultat chez @byselo_ ✨ » · son post partagé · sa légende citée « Moins de charge mentale et un résultat plus beau que ce que j'imaginais » 🤍.
 Fond : jour 8, photos 1 et 3 (floutées, voile brun 72 %). Polices de maquette : Figtree ExtraBold / Light, SF Pro pour le sondage ; à refaire dans Instagram avec « Fort », « Moderne », le vrai sticker sondage et le vrai partage. Les emojis ne s'affichent pas dans le rendu Figma.
 Textes de la story 1 et titre de la story 2 : proposés par Contrast. Aucune génération.
+
+Export 18.12.2026 : fonds seuls (sans texte, sondage ni post) en PNG 1080×1920, `export/` et Drive « 06 - Instagram - Casa Senso / Stories @byselo_ · fonds (18.12.2026) ».
